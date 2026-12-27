@@ -1,0 +1,287 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.dev/schemas/true-false-processor/questionnaire-v1.schema.json",
+  "title": "True/False Processor Questionnaire v1.0",
+  "description": "A versioned questionnaire with deterministic rules, explicit purpose, and explainable outcomes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "rules_version",
+    "title",
+    "purpose",
+    "questions",
+    "rules",
+    "outcomes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "version": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "rules_version": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "title": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "purpose": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "high_stakes": {
+      "type": "boolean"
+    },
+    "decision_support_notice": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "governance_review": {
+      "$ref": "#/$defs/governance_review"
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/rule"
+      }
+    },
+    "outcomes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/outcome"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "high_stakes"
+        ],
+        "properties": {
+          "high_stakes": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "decision_support_notice",
+          "governance_review"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": ".*\\S.*"
+    },
+    "governance_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewer_id",
+        "reviewed_at",
+        "protected_attribute_reviewed",
+        "proxy_discrimination_reviewed",
+        "data_minimization_reviewed",
+        "automatic_action_prohibited",
+        "retention_policy"
+      ],
+      "properties": {
+        "reviewer_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "protected_attribute_reviewed": {
+          "const": true
+        },
+        "proxy_discrimination_reviewed": {
+          "const": true
+        },
+        "data_minimization_reviewed": {
+          "const": true
+        },
+        "automatic_action_prohibited": {
+          "const": true
+        },
+        "retention_policy": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "answer_value": {
+      "type": "string",
+      "enum": [
+        "true",
+        "false",
+        "unanswered",
+        "invalid"
+      ]
+    },
+    "answer_option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "label"
+      ],
+      "properties": {
+        "value": {
+          "$ref": "#/$defs/answer_value"
+        },
+        "label": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "text": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/answer_option"
+          }
+        },
+        "contradicts_with": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/non_empty_string"
+          }
+        },
+        "metadata": {
+          "type": "object"
+        }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question_id",
+        "equals"
+      ],
+      "properties": {
+        "question_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "equals": {
+          "$ref": "#/$defs/answer_value"
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "description",
+        "outcome_id",
+        "conditions"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "description": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "match": {
+          "type": "string",
+          "enum": [
+            "all",
+            "any"
+          ]
+        },
+        "priority": {
+          "type": "integer"
+        },
+        "outcome_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        }
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "summary"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "title": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "summary": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "status": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "info",
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    }
+  }
+}

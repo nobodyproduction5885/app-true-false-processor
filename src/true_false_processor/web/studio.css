@@ -1,0 +1,342 @@
+.app-mode-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-block: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.app-mode-nav button[aria-current="page"] {
+  font-weight: 700;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+[data-app-mode-panel][hidden] {
+  display: none !important;
+}
+
+[data-studio-tab-panel][hidden] {
+  display: none !important;
+}
+
+body[data-app-mode="answer"] #review-dashboard,
+body[data-app-mode="review"] .sidebar,
+body[data-app-mode="review"] .score-panel,
+body[data-app-mode="insights"] .sidebar,
+body[data-app-mode="insights"] .question-panel {
+  display: none;
+}
+
+body[data-app-mode="review"] .question-panel,
+body[data-app-mode="insights"] .score-panel {
+  grid-column: 1 / -1;
+}
+
+.studio-workspace {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.studio-heading,
+.studio-toolbar,
+.studio-tabs,
+.studio-actions,
+.studio-preview-actions,
+.studio-bulk-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.studio-layout {
+  display: grid;
+  grid-template-columns: minmax(14rem, 0.9fr) minmax(20rem, 1.5fr) minmax(18rem, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.studio-card {
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  background: color-mix(in srgb, Canvas 94%, currentColor 6%);
+}
+
+.studio-card h3,
+.studio-card h4 {
+  margin-top: 0;
+}
+
+.studio-tree,
+.studio-results,
+.studio-quality-results,
+.studio-reuse-selection,
+.studio-contributions {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.studio-tree button,
+.studio-result,
+.studio-contribution {
+  width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.studio-tree button[aria-current="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+.studio-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.studio-filter-grid,
+.studio-reuse-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.studio-reuse-grid {
+  margin-top: 1rem;
+}
+
+.studio-reuse-grid > section,
+.studio-duplicate-box {
+  min-width: 0;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+}
+
+.studio-form label,
+.studio-field {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.studio-advanced-id {
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.75rem;
+}
+
+.studio-advanced-id summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.studio-advanced-id summary:focus-visible,
+.studio-tabs button:focus-visible {
+  outline: 0.2rem solid currentColor;
+  outline-offset: 0.2rem;
+  border-radius: 0.15rem;
+}
+
+.studio-form-errors {
+  border-left: 0.3rem solid currentColor;
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.8rem;
+  background: color-mix(in srgb, Canvas 88%, currentColor 12%);
+}
+
+.studio-form-errors p {
+  margin-block: 0 0.35rem;
+  font-weight: 650;
+}
+
+.studio-form-errors ul {
+  margin-block: 0;
+  padding-left: 1.25rem;
+}
+
+.studio-form [aria-invalid="true"] {
+  outline: 0.2rem solid currentColor;
+  outline-offset: 0.1rem;
+}
+
+.studio-wide {
+  grid-column: 1 / -1;
+}
+
+.studio-form input,
+.studio-form select,
+.studio-form textarea,
+.studio-card input,
+.studio-card select,
+.studio-card textarea {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.studio-contribution {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+}
+
+.studio-contribution-heading,
+.studio-diagnostic-heading {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.studio-preview,
+.studio-live-preview {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.studio-preview p,
+.studio-status p {
+  margin-block: 0.35rem;
+}
+
+.studio-preview-advanced {
+  margin-top: 0.8rem;
+  border-top: 1px solid color-mix(in srgb, CanvasText 22%, Canvas 78%);
+  padding-top: 0.65rem;
+}
+
+.studio-preview-advanced summary {
+  width: fit-content;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.studio-preview-advanced summary:focus-visible {
+  outline: 0.2rem solid currentColor;
+  outline-offset: 0.2rem;
+  border-radius: 0.15rem;
+}
+
+.studio-preview-advanced-content {
+  margin-top: 0.65rem;
+  font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", monospace;
+  font-size: 0.88em;
+}
+
+.studio-preview-list,
+.studio-diagnostic-list {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.studio-diagnostic {
+  border-left: 0.25rem solid currentColor;
+  padding: 0.6rem 0.75rem;
+  margin-block: 0.5rem;
+  background: color-mix(in srgb, Canvas 96%, currentColor 4%);
+}
+
+.studio-diagnostic[data-severity="error"] {
+  font-weight: 650;
+}
+
+.studio-status,
+.studio-boundary,
+.studio-feedback {
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, Canvas 91%, currentColor 9%);
+  overflow-wrap: anywhere;
+}
+
+.studio-boundary {
+  border-left: 0.3rem solid currentColor;
+}
+
+.studio-selected-count {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.studio-checkbox-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.studio-checkbox-row input {
+  width: auto;
+  margin-top: 0.25rem;
+}
+
+.studio-result,
+.studio-tree button,
+.studio-tabs button,
+.studio-actions button,
+.studio-preview-actions button {
+  min-height: 2.75rem;
+}
+
+.studio-results {
+  max-height: 22rem;
+  overflow-y: auto;
+}
+
+.studio-feedback[data-state="error"] {
+  border-left: 0.3rem solid currentColor;
+  font-weight: 650;
+}
+
+.studio-hidden {
+  display: none !important;
+}
+
+@media (max-width: 72rem) {
+  .studio-layout {
+    grid-template-columns: minmax(14rem, 0.8fr) minmax(20rem, 1.4fr);
+  }
+
+  .studio-preview-column {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 48rem) {
+  .studio-layout,
+  .studio-form,
+  .studio-contribution,
+  .studio-filter-grid,
+  .studio-reuse-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-preview-column,
+  .studio-wide,
+  .studio-contribution-heading,
+  .studio-diagnostic-heading {
+    grid-column: auto;
+  }
+
+  .app-mode-nav {
+    align-items: stretch;
+  }
+
+  .app-mode-nav button {
+    flex: 1 1 8rem;
+  }
+}

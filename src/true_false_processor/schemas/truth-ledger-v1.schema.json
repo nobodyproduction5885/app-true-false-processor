@@ -1,0 +1,494 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.dev/schemas/true-false-processor/truth-ledger-v1.schema.json",
+  "title": "True/False Processor Boolean Context Ledger v1.0",
+  "description": "Canonical local Boolean truth state, proposals, and append-only logical history.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "ledger_id",
+    "revision",
+    "created_at",
+    "updated_at",
+    "scopes",
+    "truths",
+    "assignments",
+    "proposals",
+    "events"
+  ],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "ledger_id": { "$ref": "#/$defs/stable_id" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "scopes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": { "$ref": "#/$defs/scope" }
+    },
+    "truths": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": { "$ref": "#/$defs/truth_definition" }
+    },
+    "assignments": {
+      "type": "array",
+      "maxItems": 500000,
+      "items": { "$ref": "#/$defs/assignment" }
+    },
+    "proposals": {
+      "type": "array",
+      "maxItems": 100000,
+      "items": { "$ref": "#/$defs/proposal" }
+    },
+    "events": {
+      "type": "array",
+      "maxItems": 1000000,
+      "items": { "$ref": "#/$defs/event" }
+    }
+  },
+  "$defs": {
+    "stable_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500
+    },
+    "change_control": {
+      "type": "string",
+      "enum": ["owner_only", "scope_override", "editable"]
+    },
+    "repository_identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "full_name"],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": ["github", "git", "local"]
+        },
+        "full_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[^\\\\/]+/[^\\\\/]+$"
+        },
+        "repository_id": {
+          "type": ["string", "integer"],
+          "minLength": 1
+        },
+        "hostname": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 253
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "parent_id",
+        "title",
+        "order",
+        "archived"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/stable_id" },
+        "kind": {
+          "type": "string",
+          "enum": ["global", "project", "branch"]
+        },
+        "parent_id": {
+          "anyOf": [
+            { "$ref": "#/$defs/stable_id" },
+            { "type": "null" }
+          ]
+        },
+        "title": { "$ref": "#/$defs/non_empty_string" },
+        "order": { "type": "integer", "minimum": 0 },
+        "archived": { "type": "boolean" },
+        "repository": { "$ref": "#/$defs/repository_identity" },
+        "ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "pattern": "^refs/(heads|tags)/[^\\s]+$"
+        }
+      }
+    },
+    "truth_definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "statement",
+        "context",
+        "domain_path",
+        "order",
+        "default_change_control",
+        "archived"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/stable_id" },
+        "statement": { "$ref": "#/$defs/non_empty_string" },
+        "context": {
+          "type": "array",
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/non_empty_string" }
+        },
+        "domain_path": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "pattern": "^[a-z0-9][a-z0-9_-]*$"
+          }
+        },
+        "order": { "type": "integer", "minimum": 0 },
+        "default_change_control": { "$ref": "#/$defs/change_control" },
+        "archived": { "type": "boolean" }
+      }
+    },
+    "assignment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "truth_id",
+        "scope_id",
+        "value",
+        "change_control",
+        "established_revision",
+        "reason"
+      ],
+      "properties": {
+        "truth_id": { "$ref": "#/$defs/stable_id" },
+        "scope_id": { "$ref": "#/$defs/stable_id" },
+        "value": { "type": "boolean" },
+        "change_control": { "$ref": "#/$defs/change_control" },
+        "established_revision": { "type": "integer", "minimum": 1 },
+        "reason": {
+          "type": "string",
+          "maxLength": 500
+        }
+      }
+    },
+    "proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "operation",
+        "truth_id",
+        "scope_id",
+        "base_revision",
+        "projection_hash",
+        "before",
+        "after",
+        "origin",
+        "created_at",
+        "status",
+        "plan",
+        "external_context",
+        "reason"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/stable_id" },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "create_scope",
+            "update_scope",
+            "archive_scope",
+            "create_truth",
+            "update_truth",
+            "archive_truth",
+            "assign_true",
+            "assign_false",
+            "unset_assignment",
+            "change_control",
+            "rescope",
+            "reorder",
+            "reaffirm",
+            "revert"
+          ]
+        },
+        "truth_id": {
+          "anyOf": [
+            { "$ref": "#/$defs/stable_id" },
+            { "type": "null" }
+          ]
+        },
+        "scope_id": {
+          "anyOf": [
+            { "$ref": "#/$defs/stable_id" },
+            { "type": "null" }
+          ]
+        },
+        "base_revision": { "type": "integer", "minimum": 1 },
+        "projection_hash": {
+          "type": "string",
+          "pattern": "^sha256:[A-Fa-f0-9]{64}$"
+        },
+        "before": {
+          "anyOf": [
+            { "type": "object" },
+            { "type": "null" }
+          ]
+        },
+        "after": {
+          "anyOf": [
+            { "type": "object" },
+            { "type": "null" }
+          ]
+        },
+        "origin": {
+          "type": "string",
+          "enum": ["file", "browser", "cli", "api", "mcp"]
+        },
+        "created_at": { "type": "string", "format": "date-time" },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "accepted", "rejected", "superseded"]
+        },
+        "plan": { "$ref": "#/$defs/proposal_plan" },
+        "external_context": {
+          "anyOf": [
+            { "$ref": "#/$defs/external_proposal_context" },
+            { "type": "null" }
+          ]
+        },
+        "reason": { "type": "string", "maxLength": 500 }
+      }
+    },
+    "external_proposal_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "branch_ref": { "type": "string", "minLength": 1, "maxLength": 512 },
+            "detached_commit": { "type": "null" }
+          }
+        },
+        {
+          "properties": {
+            "branch_ref": { "type": "null" },
+            "detached_commit": {
+              "type": "string",
+              "pattern": "^([A-Fa-f0-9]{40}|[A-Fa-f0-9]{64})$"
+            }
+          }
+        }
+      ],
+      "required": [
+        "binding_id", "project_scope_id", "target_scope_id", "repository",
+        "branch_ref", "detached_commit", "observed_file_sha256", "base_file_sha256",
+        "base_projection_hash", "diff_fingerprint"
+      ],
+      "properties": {
+        "binding_id": { "$ref": "#/$defs/stable_id" },
+        "project_scope_id": { "$ref": "#/$defs/stable_id" },
+        "target_scope_id": { "$ref": "#/$defs/stable_id" },
+        "repository": { "$ref": "#/$defs/repository_identity" },
+        "repository_stable_id": { "type": "string", "pattern": "^sha256:[A-Fa-f0-9]{64}$" },
+        "branch_ref": { "anyOf": [{ "type": "string", "minLength": 1, "maxLength": 512 }, { "type": "null" }] },
+        "detached_commit": { "anyOf": [{ "type": "string", "pattern": "^([A-Fa-f0-9]{40}|[A-Fa-f0-9]{64})$" }, { "type": "null" }] },
+        "observed_file_sha256": { "type": "string", "pattern": "^sha256:[A-Fa-f0-9]{64}$" },
+        "base_file_sha256": { "type": "string", "pattern": "^sha256:[A-Fa-f0-9]{64}$" },
+        "base_projection_hash": { "type": "string", "pattern": "^sha256:[A-Fa-f0-9]{64}$" },
+        "diff_fingerprint": { "type": "string", "pattern": "^sha256:[A-Fa-f0-9]{64}$" }
+      }
+    },
+    "proposal_plan_step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operation", "truth_id", "scope_id", "payload", "before", "after"],
+      "properties": {
+        "operation": {
+          "type": "string",
+          "enum": [
+            "create_scope", "update_scope", "archive_scope", "create_truth",
+            "update_truth", "archive_truth", "assign_true", "assign_false",
+            "unset_assignment", "change_control", "rescope", "reorder",
+            "reaffirm", "revert"
+          ]
+        },
+        "truth_id": { "anyOf": [{ "$ref": "#/$defs/stable_id" }, { "type": "null" }] },
+        "scope_id": { "anyOf": [{ "$ref": "#/$defs/stable_id" }, { "type": "null" }] },
+        "payload": { "type": "object" },
+        "before": { "anyOf": [{ "type": "object" }, { "type": "null" }] },
+        "after": { "anyOf": [{ "type": "object" }, { "type": "null" }] }
+      }
+    },
+    "proposal_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["steps", "withdrawal_choices"],
+      "properties": {
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1000,
+          "items": { "$ref": "#/$defs/proposal_plan_step" }
+        },
+        "withdrawal_choices": {
+          "type": "array",
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": { "type": "string", "enum": ["false", "unset", "archive", "reject"] }
+        }
+      }
+    },
+    "event_metadata_value": {
+      "type": ["string", "number", "integer", "boolean", "null"]
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "revision",
+        "occurred_at",
+        "truth_id",
+        "scope_id",
+        "proposal_id",
+        "operation",
+        "before",
+        "after",
+        "content_hash",
+        "reason",
+        "metadata"
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/stable_id" },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "ledger_initialized",
+            "scope_created",
+            "scope_updated",
+            "scope_archived",
+            "truth_created",
+            "truth_updated",
+            "truth_archived",
+            "assigned_true",
+            "assigned_false",
+            "assignment_unset",
+            "change_control_changed",
+            "proposal_created",
+            "proposal_accepted",
+            "proposal_rejected",
+            "proposal_superseded",
+            "truth_reaffirmed",
+            "truth_reverted",
+            "external_change_detected",
+            "projection_materialized"
+          ]
+        },
+        "revision": { "type": "integer", "minimum": 1 },
+        "occurred_at": { "type": "string", "format": "date-time" },
+        "truth_id": {
+          "anyOf": [
+            { "$ref": "#/$defs/stable_id" },
+            { "type": "null" }
+          ]
+        },
+        "scope_id": {
+          "anyOf": [
+            { "$ref": "#/$defs/stable_id" },
+            { "type": "null" }
+          ]
+        },
+        "proposal_id": {
+          "anyOf": [
+            { "$ref": "#/$defs/stable_id" },
+            { "type": "null" }
+          ]
+        },
+        "operation": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "create_scope",
+                "update_scope",
+                "archive_scope",
+                "create_truth",
+                "update_truth",
+                "archive_truth",
+                "assign_true",
+                "assign_false",
+                "unset_assignment",
+                "change_control",
+                "rescope",
+                "reorder",
+                "reaffirm",
+                "revert"
+              ]
+            },
+            { "type": "null" }
+          ]
+        },
+        "before": {
+          "anyOf": [
+            { "$ref": "#/$defs/event_state" },
+            { "type": "null" }
+          ]
+        },
+        "after": {
+          "anyOf": [
+            { "$ref": "#/$defs/event_state" },
+            { "type": "null" }
+          ]
+        },
+        "content_hash": {
+          "type": "string",
+          "pattern": "^sha256:[A-Fa-f0-9]{64}$"
+        },
+        "reason": { "type": "string", "maxLength": 500 },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/event_metadata_value" }
+        }
+      }
+    },
+    "event_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entity", "record"],
+      "properties": {
+        "entity": {
+          "type": "string",
+          "enum": [
+            "scope",
+            "truth",
+            "assignment",
+            "proposal",
+            "scope_bundle",
+            "truth_bundle"
+          ]
+        },
+        "record": {
+          "type": "object",
+          "maxProperties": 32
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,745 @@
+{
+  "attributes": [
+    {
+      "description": "",
+      "group": "Personal profile",
+      "id": "curiosity",
+      "order": 10,
+      "title": "Curiosity"
+    },
+    {
+      "description": "",
+      "group": "Personal profile",
+      "id": "structure",
+      "order": 20,
+      "title": "Structure"
+    },
+    {
+      "description": "",
+      "group": "Personal profile",
+      "id": "agency",
+      "order": 30,
+      "title": "Agency"
+    },
+    {
+      "description": "",
+      "group": "Personal profile",
+      "id": "reflection",
+      "order": 40,
+      "title": "Reflection"
+    },
+    {
+      "description": "",
+      "group": "Personal profile",
+      "id": "adaptability",
+      "order": 50,
+      "title": "Adaptability"
+    },
+    {
+      "description": "",
+      "group": "Personal profile",
+      "id": "connection",
+      "order": 60,
+      "title": "Connection"
+    },
+    {
+      "description": "",
+      "group": "Projects",
+      "id": "clarity",
+      "order": 70,
+      "title": "Clarity"
+    },
+    {
+      "description": "",
+      "group": "Projects",
+      "id": "alignment",
+      "order": 80,
+      "title": "Alignment"
+    },
+    {
+      "description": "",
+      "group": "Projects",
+      "id": "momentum",
+      "order": 90,
+      "title": "Momentum"
+    },
+    {
+      "description": "",
+      "group": "Projects",
+      "id": "sustainability",
+      "order": 100,
+      "title": "Sustainability"
+    }
+  ],
+  "created_at": "2026-08-01T19:01:28.045934+00:00",
+  "description": "A local hierarchy of self-report questions, projects, shared attributes, and explainable scorecards.",
+  "human_id": "human",
+  "id": "meaning-workspace",
+  "nodes": [
+    {
+      "archived": false,
+      "description": "The root scorecard that consolidates every domain and project.",
+      "id": "human",
+      "kind": "human",
+      "order": 0,
+      "parent_id": null,
+      "title": "My Human Profile"
+    },
+    {
+      "archived": false,
+      "description": "A project scorecard that rolls into the human profile.",
+      "id": "first_project",
+      "kind": "project",
+      "order": 10,
+      "parent_id": "projects",
+      "title": "First Meaningful Project"
+    },
+    {
+      "archived": false,
+      "description": "",
+      "id": "first_project_purpose",
+      "kind": "category",
+      "order": 10,
+      "parent_id": "first_project",
+      "title": "Purpose"
+    },
+    {
+      "archived": false,
+      "description": "Transparent self-report attributes from simple True/False questions.",
+      "id": "personal_profile",
+      "kind": "domain",
+      "order": 10,
+      "parent_id": "human",
+      "title": "Personal Profile"
+    },
+    {
+      "archived": false,
+      "description": "",
+      "id": "first_project_clarity",
+      "kind": "category",
+      "order": 20,
+      "parent_id": "first_project",
+      "title": "Clarity"
+    },
+    {
+      "archived": false,
+      "description": "Project scorecards that also contribute to shared human attributes.",
+      "id": "projects",
+      "kind": "domain",
+      "order": 20,
+      "parent_id": "human",
+      "title": "Projects"
+    },
+    {
+      "archived": false,
+      "description": "",
+      "id": "first_project_readiness",
+      "kind": "category",
+      "order": 30,
+      "parent_id": "first_project",
+      "title": "Readiness"
+    },
+    {
+      "archived": false,
+      "description": "",
+      "id": "first_project_momentum",
+      "kind": "category",
+      "order": 40,
+      "parent_id": "first_project",
+      "title": "Momentum"
+    },
+    {
+      "archived": false,
+      "description": "",
+      "id": "first_project_sustainability",
+      "kind": "category",
+      "order": 50,
+      "parent_id": "first_project",
+      "title": "Sustainability"
+    }
+  ],
+  "questions": [
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "clarity",
+          "false_points": -2.0,
+          "true_points": 2.0
+        },
+        {
+          "attribute_id": "momentum",
+          "false_points": -1.0,
+          "true_points": 1.0
+        }
+      ],
+      "description": "",
+      "id": "first_project_q_clarity_next",
+      "node_id": "first_project_clarity",
+      "order": 10,
+      "tags": [],
+      "text": "The next concrete action is clear."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "momentum",
+          "false_points": -2.0,
+          "true_points": 2.0
+        }
+      ],
+      "description": "",
+      "id": "first_project_q_momentum_progress",
+      "node_id": "first_project_momentum",
+      "order": 10,
+      "tags": [],
+      "text": "Meaningful progress has occurred recently."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "alignment",
+          "false_points": -2.0,
+          "true_points": 2.0
+        }
+      ],
+      "description": "",
+      "id": "first_project_q_purpose_meaning",
+      "node_id": "first_project_purpose",
+      "order": 10,
+      "tags": [],
+      "text": "This project is connected to an outcome that matters to me."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "clarity",
+          "false_points": -1.0,
+          "true_points": 1.0
+        },
+        {
+          "attribute_id": "structure",
+          "false_points": -1.0,
+          "true_points": 1.0
+        }
+      ],
+      "description": "",
+      "id": "first_project_q_readiness_resources",
+      "node_id": "first_project_readiness",
+      "order": 10,
+      "tags": [],
+      "text": "The minimum resources needed for the next phase are identified."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "sustainability",
+          "false_points": -2.0,
+          "true_points": 2.0
+        }
+      ],
+      "description": "",
+      "id": "first_project_q_sustainability_pace",
+      "node_id": "first_project_sustainability",
+      "order": 10,
+      "tags": [],
+      "text": "The expected pace is sustainable without relying on crisis energy."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "curiosity",
+          "false_points": -1.0,
+          "true_points": 2.0
+        }
+      ],
+      "description": "",
+      "id": "personal_explore",
+      "node_id": "personal_profile",
+      "order": 10,
+      "tags": [],
+      "text": "I enjoy exploring unfamiliar approaches."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "clarity",
+          "false_points": -1.0,
+          "true_points": 2.0
+        },
+        {
+          "attribute_id": "structure",
+          "false_points": -1.0,
+          "true_points": 1.0
+        }
+      ],
+      "description": "",
+      "id": "first_project_q_clarity_success",
+      "node_id": "first_project_clarity",
+      "order": 20,
+      "tags": [],
+      "text": "Success is defined in a way I can recognize."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "momentum",
+          "false_points": -1.0,
+          "true_points": 1.0
+        },
+        {
+          "attribute_id": "structure",
+          "false_points": -1.0,
+          "true_points": 1.0
+        }
+      ],
+      "description": "",
+      "id": "first_project_q_momentum_cadence",
+      "node_id": "first_project_momentum",
+      "order": 20,
+      "tags": [],
+      "text": "There is a realistic recurring cadence for this project."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "alignment",
+          "false_points": -1.0,
+          "true_points": 2.0
+        },
+        {
+          "attribute_id": "clarity",
+          "false_points": -1.0,
+          "true_points": 1.0
+        }
+      ],
+      "description": "",
+      "id": "first_project_q_purpose_explain",
+      "node_id": "first_project_purpose",
+      "order": 20,
+      "tags": [],
+      "text": "I can explain why this project deserves time now."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "agency",
+          "false_points": -2.0,
+          "true_points": 2.0
+        }
+      ],
+      "description": "",
+      "id": "first_project_q_readiness_owner",
+      "node_id": "first_project_readiness",
+      "order": 20,
+      "tags": [],
+      "text": "An accountable human owner is clear for the next action."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "sustainability",
+          "false_points": -1.0,
+          "true_points": 2.0
+        },
+        {
+          "attribute_id": "alignment",
+          "false_points": -1.0,
+          "true_points": 1.0
+        }
+      ],
+      "description": "",
+      "id": "first_project_q_sustainability_fit",
+      "node_id": "first_project_sustainability",
+      "order": 20,
+      "tags": [],
+      "text": "This project fits alongside my other important commitments."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "curiosity",
+          "false_points": -1.0,
+          "true_points": 2.0
+        }
+      ],
+      "description": "",
+      "id": "personal_questions",
+      "node_id": "personal_profile",
+      "order": 20,
+      "tags": [],
+      "text": "I regularly ask questions beyond what is required."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "clarity",
+          "false_points": 1.0,
+          "true_points": -2.0
+        },
+        {
+          "attribute_id": "reflection",
+          "false_points": 1.0,
+          "true_points": -1.0
+        }
+      ],
+      "description": "",
+      "id": "first_project_q_clarity_assumptions",
+      "node_id": "first_project_clarity",
+      "order": 30,
+      "tags": [],
+      "text": "Important assumptions remain unnamed."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "momentum",
+          "false_points": -1.0,
+          "true_points": 1.0
+        },
+        {
+          "attribute_id": "adaptability",
+          "false_points": -1.0,
+          "true_points": 1.0
+        }
+      ],
+      "description": "",
+      "id": "first_project_q_momentum_restart",
+      "node_id": "first_project_momentum",
+      "order": 30,
+      "tags": [],
+      "text": "I know how to restart this project after an interruption."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "alignment",
+          "false_points": -1.0,
+          "true_points": 1.0
+        }
+      ],
+      "description": "",
+      "id": "first_project_q_purpose_intrinsic",
+      "node_id": "first_project_purpose",
+      "order": 30,
+      "tags": [],
+      "text": "The project would still feel worthwhile without external recognition."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "adaptability",
+          "false_points": -1.0,
+          "true_points": 1.0
+        },
+        {
+          "attribute_id": "reflection",
+          "false_points": -1.0,
+          "true_points": 1.0
+        }
+      ],
+      "description": "",
+      "id": "first_project_q_readiness_obstacles",
+      "node_id": "first_project_readiness",
+      "order": 30,
+      "tags": [],
+      "text": "The most likely near-term obstacle has been acknowledged."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "sustainability",
+          "false_points": -2.0,
+          "true_points": 2.0
+        },
+        {
+          "attribute_id": "structure",
+          "false_points": -1.0,
+          "true_points": 1.0
+        }
+      ],
+      "description": "",
+      "id": "first_project_q_sustainability_continue",
+      "node_id": "first_project_sustainability",
+      "order": 30,
+      "tags": [],
+      "text": "I can continue the next phase without neglecting basic responsibilities."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "curiosity",
+          "false_points": -1.0,
+          "true_points": 1.0
+        }
+      ],
+      "description": "",
+      "id": "personal_novelty",
+      "node_id": "personal_profile",
+      "order": 30,
+      "tags": [],
+      "text": "I deliberately expose myself to new ideas or experiences."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "structure",
+          "false_points": -1.0,
+          "true_points": 2.0
+        }
+      ],
+      "description": "",
+      "id": "personal_plan",
+      "node_id": "personal_profile",
+      "order": 40,
+      "tags": [],
+      "text": "I usually define a plan before beginning complex work."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "structure",
+          "false_points": -1.0,
+          "true_points": 2.0
+        }
+      ],
+      "description": "",
+      "id": "personal_systems",
+      "node_id": "personal_profile",
+      "order": 50,
+      "tags": [],
+      "text": "I maintain simple systems that help me remember commitments."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "structure",
+          "false_points": 1.0,
+          "true_points": -2.0
+        }
+      ],
+      "description": "",
+      "id": "personal_flexible_only",
+      "node_id": "personal_profile",
+      "order": 60,
+      "tags": [],
+      "text": "I avoid structure even when repeated work would benefit from it."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "agency",
+          "false_points": -1.0,
+          "true_points": 2.0
+        }
+      ],
+      "description": "",
+      "id": "personal_start",
+      "node_id": "personal_profile",
+      "order": 70,
+      "tags": [],
+      "text": "I can begin useful work without waiting for someone to prompt me."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "agency",
+          "false_points": -1.0,
+          "true_points": 2.0
+        }
+      ],
+      "description": "",
+      "id": "personal_ownership",
+      "node_id": "personal_profile",
+      "order": 80,
+      "tags": [],
+      "text": "I take responsibility for decisions that are mine to make."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "agency",
+          "false_points": 1.0,
+          "true_points": -2.0
+        }
+      ],
+      "description": "",
+      "id": "personal_permission",
+      "node_id": "personal_profile",
+      "order": 90,
+      "tags": [],
+      "text": "I often wait for permission when I already have enough authority to act."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "reflection",
+          "false_points": -1.0,
+          "true_points": 2.0
+        }
+      ],
+      "description": "",
+      "id": "personal_review",
+      "node_id": "personal_profile",
+      "order": 100,
+      "tags": [],
+      "text": "I review important choices after I see their results."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "reflection",
+          "false_points": -1.0,
+          "true_points": 2.0
+        }
+      ],
+      "description": "",
+      "id": "personal_name_reason",
+      "node_id": "personal_profile",
+      "order": 110,
+      "tags": [],
+      "text": "I can usually name the reason behind my current priorities."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "reflection",
+          "false_points": 1.0,
+          "true_points": -2.0
+        }
+      ],
+      "description": "",
+      "id": "personal_rush",
+      "node_id": "personal_profile",
+      "order": 120,
+      "tags": [],
+      "text": "I frequently move to the next task without reflecting on what I learned."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "adaptability",
+          "false_points": -1.0,
+          "true_points": 2.0
+        }
+      ],
+      "description": "",
+      "id": "personal_adjust",
+      "node_id": "personal_profile",
+      "order": 130,
+      "tags": [],
+      "text": "I can revise a plan when evidence changes."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "adaptability",
+          "false_points": -1.0,
+          "true_points": 2.0
+        }
+      ],
+      "description": "",
+      "id": "personal_failure",
+      "node_id": "personal_profile",
+      "order": 140,
+      "tags": [],
+      "text": "I can extract a next action from a failed attempt."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "adaptability",
+          "false_points": 1.0,
+          "true_points": -2.0
+        }
+      ],
+      "description": "",
+      "id": "personal_change",
+      "node_id": "personal_profile",
+      "order": 150,
+      "tags": [],
+      "text": "Unexpected change usually prevents me from making useful progress for a long time."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "connection",
+          "false_points": -1.0,
+          "true_points": 2.0
+        }
+      ],
+      "description": "",
+      "id": "personal_feedback",
+      "node_id": "personal_profile",
+      "order": 160,
+      "tags": [],
+      "text": "I seek useful feedback before isolation becomes a problem."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "connection",
+          "false_points": -1.0,
+          "true_points": 2.0
+        }
+      ],
+      "description": "",
+      "id": "personal_maintain",
+      "node_id": "personal_profile",
+      "order": 170,
+      "tags": [],
+      "text": "I intentionally maintain relationships that matter to me."
+    },
+    {
+      "active": true,
+      "contributions": [
+        {
+          "attribute_id": "connection",
+          "false_points": 1.0,
+          "true_points": -2.0
+        }
+      ],
+      "description": "",
+      "id": "personal_help",
+      "node_id": "personal_profile",
+      "order": 180,
+      "tags": [],
+      "text": "I avoid asking for help even when another person could materially improve the outcome."
+    }
+  ],
+  "revision": 1,
+  "schema_version": "1.0",
+  "title": "My Meaning Workspace",
+  "updated_at": "2026-08-01T19:01:28.045934+00:00"
+}

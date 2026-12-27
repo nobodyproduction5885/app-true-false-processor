@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.dev/schemas/true-false-processor/evaluation-run-v1.schema.json",
+  "title": "True/False Processor Evaluation Run v1.0",
+  "description": "A persisted evaluation run with normalized answers, engine outcomes, evidence, governance provenance, issues, and human review decisions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "questionnaire_id",
+    "questionnaire_version",
+    "rules_version",
+    "started_at",
+    "completed_at",
+    "answers",
+    "outcomes",
+    "explanations",
+    "issues",
+    "overrides",
+    "decision_support_notice"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "questionnaire_id": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "questionnaire_version": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "rules_version": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "answers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/answer"
+      }
+    },
+    "outcomes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/outcome"
+      }
+    },
+    "explanations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/explanation"
+      }
+    },
+    "questionnaire_purpose": {
+      "$ref": "#/$defs/non_empty_string"
+    },
+    "high_stakes": {
+      "type": "boolean"
+    },
+    "governance_review": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/governance_review"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "raw_answers_retained": {
+      "type": "boolean"
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "overrides": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/human_override"
+      }
+    },
+    "decision_support_notice": {
+      "type": "string"
+    }
+  },
+  "$defs": {
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": ".*\\S.*"
+    },
+    "governance_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewer_id",
+        "reviewed_at",
+        "protected_attribute_reviewed",
+        "proxy_discrimination_reviewed",
+        "data_minimization_reviewed",
+        "automatic_action_prohibited",
+        "retention_policy",
+        "notes"
+      ],
+      "properties": {
+        "reviewer_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "protected_attribute_reviewed": {
+          "const": true
+        },
+        "proxy_discrimination_reviewed": {
+          "const": true
+        },
+        "data_minimization_reviewed": {
+          "const": true
+        },
+        "automatic_action_prohibited": {
+          "const": true
+        },
+        "retention_policy": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "human_override": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome_id",
+        "decision",
+        "reviewer_id",
+        "reviewed_at",
+        "reason"
+      ],
+      "properties": {
+        "outcome_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "upheld",
+            "rejected",
+            "deferred"
+          ]
+        },
+        "reviewer_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "reason": {
+          "$ref": "#/$defs/non_empty_string"
+        }
+      }
+    },
+    "answer_value": {
+      "type": "string",
+      "enum": [
+        "true",
+        "false",
+        "unanswered",
+        "invalid"
+      ]
+    },
+    "answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question_id",
+        "value",
+        "raw_value"
+      ],
+      "properties": {
+        "question_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "value": {
+          "$ref": "#/$defs/answer_value"
+        },
+        "raw_value": {}
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "summary",
+        "status",
+        "severity"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "title": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "summary": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "status": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "info",
+            "low",
+            "medium",
+            "high"
+          ]
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question_id",
+        "actual",
+        "expected",
+        "matched"
+      ],
+      "properties": {
+        "question_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "actual": {
+          "$ref": "#/$defs/answer_value"
+        },
+        "expected": {
+          "$ref": "#/$defs/answer_value"
+        },
+        "matched": {
+          "type": "boolean"
+        }
+      }
+    },
+    "explanation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule_id",
+        "outcome_id",
+        "matched",
+        "summary",
+        "evidence"
+      ],
+      "properties": {
+        "rule_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "outcome_id": {
+          "$ref": "#/$defs/non_empty_string"
+        },
+        "matched": {
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        }
+      }
+    }
+  }
+}

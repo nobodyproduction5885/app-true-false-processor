@@ -1,0 +1,1363 @@
+{
+  "author": "Nobodyworld",
+  "components": [
+    {
+      "component_id": "personal_operating_profile",
+      "parameterized": false,
+      "root_order": 10,
+      "target_role": "human",
+      "template": {
+        "attributes": [
+          {
+            "archived": false,
+            "attribute_class": "personal_disposition",
+            "concept_id": "curiosity",
+            "description": "A self-reported tendency toward exploration and inquiry.",
+            "group": "Personal profile",
+            "high_label": "active exploration of unfamiliar approaches",
+            "id": "personal_curiosity_tendency",
+            "low_label": "preference for familiar approaches",
+            "order": 10,
+            "subject_scope": "person",
+            "title": "Personal Curiosity Tendency"
+          },
+          {
+            "archived": false,
+            "attribute_class": "operating_capacity",
+            "concept_id": "structure",
+            "description": "A self-reported capacity to create and maintain useful personal structure.",
+            "group": "Personal operating capacities",
+            "high_label": "consistent use of supportive personal structure",
+            "id": "personal_structure_capacity",
+            "low_label": "limited use of supportive personal structure",
+            "order": 20,
+            "subject_scope": "person",
+            "title": "Personal Structure Capacity"
+          },
+          {
+            "archived": false,
+            "attribute_class": "operating_capacity",
+            "concept_id": "agency",
+            "description": "A self-reported capacity to begin and own actions within existing authority.",
+            "group": "Personal operating capacities",
+            "high_label": "readiness to initiate and own available action",
+            "id": "personal_agency_capacity",
+            "low_label": "hesitation to initiate or own available action",
+            "order": 30,
+            "subject_scope": "person",
+            "title": "Personal Agency Capacity"
+          },
+          {
+            "archived": false,
+            "attribute_class": "operating_capacity",
+            "concept_id": "reflection",
+            "description": "A self-reported habit of reviewing choices, priorities, and lessons.",
+            "group": "Personal operating capacities",
+            "high_label": "consistent deliberate review of choices and learning",
+            "id": "reflective_practice",
+            "low_label": "limited deliberate review of choices and learning",
+            "order": 40,
+            "subject_scope": "person",
+            "title": "Reflective Practice"
+          },
+          {
+            "archived": false,
+            "attribute_class": "operating_capacity",
+            "concept_id": "adaptability",
+            "description": "A self-reported capacity to revise plans and recover useful action.",
+            "group": "Personal operating capacities",
+            "high_label": "capacity to adjust after change or failure",
+            "id": "personal_adaptability_capacity",
+            "low_label": "difficulty adjusting after change or failure",
+            "order": 50,
+            "subject_scope": "person",
+            "title": "Personal Adaptability Capacity"
+          },
+          {
+            "archived": false,
+            "attribute_class": "operating_capacity",
+            "concept_id": "connection",
+            "description": "A self-reported capacity to maintain relationships and seek useful help.",
+            "group": "Personal operating capacities",
+            "high_label": "active maintenance of support and timely help-seeking",
+            "id": "connection_help_seeking_capacity",
+            "low_label": "limited maintenance of support and help-seeking",
+            "order": 60,
+            "subject_scope": "person",
+            "title": "Connection and Help-Seeking Capacity"
+          }
+        ],
+        "author": "",
+        "content_sha256": "99DAAD00DBB4B35B9D5AC6B73AD47B4DFAAF9772E29079AA64A3CE9FDCBA5790",
+        "created_at": "2026-08-10T00:00:00Z",
+        "description": "Personal dispositions and operating capacities.",
+        "nodes": [
+          {
+            "archived": false,
+            "description": "Self-reported personal dispositions and operating capacities.",
+            "id": "personal_profile",
+            "kind": "domain",
+            "order": 10,
+            "parent_id": null,
+            "title": "Personal Profile"
+          }
+        ],
+        "questions": [
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_curiosity_tendency",
+                "false_explanation": "You report preferring familiar approaches in this context.",
+                "false_points": -1.0,
+                "rationale": "Enjoyment of unfamiliar approaches is direct self-report evidence of curiosity.",
+                "role": "primary",
+                "true_explanation": "You report enjoying unfamiliar approaches.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_explore",
+            "node_id": "personal_profile",
+            "order": 10,
+            "review_cadence_days": 90,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "persistent_tendency",
+            "text": "I enjoy exploring unfamiliar approaches.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_curiosity_tendency",
+                "false_explanation": "You do not currently report extending inquiry beyond minimum requirements.",
+                "false_points": -1.0,
+                "rationale": "Voluntary inquiry is direct evidence of curiosity.",
+                "role": "primary",
+                "true_explanation": "You report regularly extending inquiry beyond minimum requirements.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_questions",
+            "node_id": "personal_profile",
+            "order": 20,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I regularly ask questions beyond what is required.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_curiosity_tendency",
+                "false_explanation": "You do not currently report deliberately seeking novelty.",
+                "false_points": -1.0,
+                "rationale": "Deliberate exposure to novelty supports curiosity.",
+                "role": "primary",
+                "true_explanation": "You report deliberately seeking new ideas or experiences.",
+                "true_points": 1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_novelty",
+            "node_id": "personal_profile",
+            "order": 30,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I deliberately expose myself to new ideas or experiences.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_structure_capacity",
+                "false_explanation": "You do not consistently report defining plans before complex work.",
+                "false_points": -1.0,
+                "rationale": "Planning before complex work directly reflects personal structure capacity.",
+                "role": "primary",
+                "true_explanation": "You report defining plans before complex work.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_plan",
+            "node_id": "personal_profile",
+            "order": 40,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I usually define a plan before beginning complex work.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_structure_capacity",
+                "false_explanation": "You do not currently maintain reliable systems for commitments.",
+                "false_points": -1.0,
+                "rationale": "Maintaining simple reminder systems directly reflects supportive structure.",
+                "role": "primary",
+                "true_explanation": "You report maintaining simple systems for commitments.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_systems",
+            "node_id": "personal_profile",
+            "order": 50,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I maintain simple systems that help me remember commitments.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_structure_capacity",
+                "false_explanation": "You indicate that you do not generally avoid useful structure.",
+                "false_points": 1.0,
+                "rationale": "Avoiding useful structure limits personal structure capacity.",
+                "role": "primary",
+                "true_explanation": "You report avoiding structure even when it would be useful.",
+                "true_points": -2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_flexible_only",
+            "node_id": "personal_profile",
+            "order": 60,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I avoid structure even when repeated work would benefit from it.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_agency_capacity",
+                "false_explanation": "You currently report relying more on external prompting to begin useful work.",
+                "false_points": -1.0,
+                "rationale": "Self-initiation within available authority directly reflects agency capacity.",
+                "role": "primary",
+                "true_explanation": "You report being able to begin useful work without external prompting.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_start",
+            "node_id": "personal_profile",
+            "order": 70,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I can begin useful work without waiting for someone to prompt me.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_agency_capacity",
+                "false_explanation": "You do not consistently report owning decisions within your authority.",
+                "false_points": -1.0,
+                "rationale": "Owning available decisions directly reflects agency capacity.",
+                "role": "primary",
+                "true_explanation": "You report taking responsibility for decisions within your authority.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_ownership",
+            "node_id": "personal_profile",
+            "order": 80,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I take responsibility for decisions that are mine to make.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_agency_capacity",
+                "false_explanation": "You indicate that you generally act without unnecessary permission-seeking.",
+                "false_points": 1.0,
+                "rationale": "Waiting for unnecessary permission limits agency capacity.",
+                "role": "primary",
+                "true_explanation": "You report sometimes waiting for permission despite having authority to act.",
+                "true_points": -2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_permission",
+            "node_id": "personal_profile",
+            "order": 90,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I often wait for permission when I already have enough authority to act.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "reflective_practice",
+                "false_explanation": "You do not consistently report reviewing choices after seeing results.",
+                "false_points": -1.0,
+                "rationale": "Reviewing choices after outcomes is direct evidence of reflective practice.",
+                "role": "primary",
+                "true_explanation": "You report reviewing important choices after seeing results.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_review",
+            "node_id": "personal_profile",
+            "order": 100,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I review important choices after I see their results.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "reflective_practice",
+                "false_explanation": "The reasons behind current priorities are not consistently clear to you.",
+                "false_points": -1.0,
+                "rationale": "Naming reasons behind priorities reflects deliberate reflection.",
+                "role": "primary",
+                "true_explanation": "You report being able to explain the reasons behind current priorities.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_name_reason",
+            "node_id": "personal_profile",
+            "order": 110,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I can usually name the reason behind my current priorities.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "reflective_practice",
+                "false_explanation": "You indicate that you generally pause to review what was learned.",
+                "false_points": 1.0,
+                "rationale": "Moving on without reviewing learning limits reflective practice.",
+                "role": "primary",
+                "true_explanation": "You report frequently moving on without reviewing what was learned.",
+                "true_points": -2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_rush",
+            "node_id": "personal_profile",
+            "order": 120,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I frequently move to the next task without reflecting on what I learned.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_adaptability_capacity",
+                "false_explanation": "You do not consistently report revising plans when evidence changes.",
+                "false_points": -1.0,
+                "rationale": "Revising plans when evidence changes directly reflects adaptability.",
+                "role": "primary",
+                "true_explanation": "You report being able to revise plans when evidence changes.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_adjust",
+            "node_id": "personal_profile",
+            "order": 130,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I can revise a plan when evidence changes.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_adaptability_capacity",
+                "false_explanation": "You do not consistently derive a next action from failure.",
+                "false_points": -1.0,
+                "rationale": "Extracting a next action from failure reflects adaptive recovery.",
+                "role": "primary",
+                "true_explanation": "You report being able to derive a next action from failure.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_failure",
+            "node_id": "personal_profile",
+            "order": 140,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I can extract a next action from a failed attempt.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_adaptability_capacity",
+                "false_explanation": "You indicate that unexpected change does not usually block progress for long.",
+                "false_points": 1.0,
+                "rationale": "Extended disruption after change limits adaptability capacity.",
+                "role": "primary",
+                "true_explanation": "You report that unexpected change can block useful progress for a long time.",
+                "true_points": -2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_change",
+            "node_id": "personal_profile",
+            "order": 150,
+            "review_cadence_days": 90,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "persistent_tendency",
+            "text": "Unexpected change usually prevents me from making useful progress for a long time.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "connection_help_seeking_capacity",
+                "false_explanation": "You do not consistently seek feedback before isolation becomes a problem.",
+                "false_points": -1.0,
+                "rationale": "Timely feedback-seeking directly reflects connection and help-seeking capacity.",
+                "role": "primary",
+                "true_explanation": "You report seeking feedback before isolation becomes a problem.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_feedback",
+            "node_id": "personal_profile",
+            "order": 160,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I seek useful feedback before isolation becomes a problem.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "connection_help_seeking_capacity",
+                "false_explanation": "You do not consistently maintain important relationships intentionally.",
+                "false_points": -1.0,
+                "rationale": "Intentional relationship maintenance directly reflects connection capacity.",
+                "role": "primary",
+                "true_explanation": "You report intentionally maintaining important relationships.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_maintain",
+            "node_id": "personal_profile",
+            "order": 170,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I intentionally maintain relationships that matter to me.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "connection_help_seeking_capacity",
+                "false_explanation": "You indicate that you do not generally avoid materially useful help.",
+                "false_points": 1.0,
+                "rationale": "Avoiding materially useful help limits help-seeking capacity.",
+                "role": "primary",
+                "true_explanation": "You report avoiding help even when it could materially improve the outcome.",
+                "true_points": -2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_help",
+            "node_id": "personal_profile",
+            "order": 180,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I avoid asking for help even when another person could materially improve the outcome.",
+            "true_answer_text": ""
+          }
+        ],
+        "root_node_id": "personal_profile",
+        "schema_version": "1.0",
+        "source_package_version": "0.6.0",
+        "tags": [],
+        "template_id": "template_personal_operating_profile_personal_profile",
+        "title": "Personal Operating Profile"
+      },
+      "title": "Personal Operating Profile"
+    },
+    {
+      "component_id": "portfolio_fit",
+      "parameterized": false,
+      "root_order": 5,
+      "target_role": "projects",
+      "template": {
+        "attributes": [
+          {
+            "archived": false,
+            "attribute_class": "portfolio_fit",
+            "concept_id": "alignment",
+            "description": "How well the active project portfolio fits alongside other important commitments.",
+            "group": "Portfolio fit",
+            "high_label": "active projects fit alongside other important commitments",
+            "id": "portfolio_commitment_fit",
+            "low_label": "active projects conflict with other important commitments",
+            "order": 140,
+            "subject_scope": "portfolio",
+            "title": "Portfolio Commitment Fit"
+          },
+          {
+            "archived": false,
+            "attribute_class": "portfolio_fit",
+            "concept_id": "sustainability",
+            "description": "How well the total active project load fits currently available capacity.",
+            "group": "Portfolio fit",
+            "high_label": "active project demand fits available capacity",
+            "id": "portfolio_capacity_fit",
+            "low_label": "active project demand exceeds available capacity",
+            "order": 150,
+            "subject_scope": "portfolio",
+            "title": "Portfolio Capacity Fit"
+          },
+          {
+            "archived": false,
+            "attribute_class": "portfolio_fit",
+            "concept_id": "attention",
+            "description": "Whether active priorities allow meaningful concentration rather than fragmentation.",
+            "group": "Portfolio fit",
+            "high_label": "attention is concentrated across a manageable set of priorities",
+            "id": "portfolio_attention_balance",
+            "low_label": "attention is fragmented across too many priorities",
+            "order": 160,
+            "subject_scope": "portfolio",
+            "title": "Portfolio Attention Balance"
+          }
+        ],
+        "author": "",
+        "content_sha256": "DFA649B007F4B03CDFF11B7CDFD66A9E6D6FDF8F043E00E1ECC4C2B0C4A60ED1",
+        "created_at": "2026-08-10T00:00:00Z",
+        "description": "Fit between active projects and available commitments.",
+        "nodes": [
+          {
+            "archived": false,
+            "description": "Fit between the active project portfolio and available commitments.",
+            "id": "portfolio_review",
+            "kind": "category",
+            "order": 5,
+            "parent_id": null,
+            "title": "Portfolio Review"
+          }
+        ],
+        "questions": [
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "portfolio_commitment_fit",
+                "false_explanation": "The active project portfolio currently conflicts with other commitments.",
+                "false_points": -2.0,
+                "rationale": "This directly measures fit between the project portfolio and other commitments.",
+                "role": "primary",
+                "true_explanation": "The active project portfolio currently fits alongside other commitments.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "portfolio_commitments_fit",
+            "node_id": "portfolio_review",
+            "order": 10,
+            "review_cadence_days": 30,
+            "subject_scope": "portfolio",
+            "tags": [],
+            "temporal_class": "periodic_review",
+            "text": "My active projects fit alongside my other important commitments.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "portfolio_capacity_fit",
+                "false_explanation": "The active project load currently appears to exceed realistic capacity.",
+                "false_points": -2.0,
+                "rationale": "This directly measures total project demand against current capacity.",
+                "role": "primary",
+                "true_explanation": "Current capacity appears to fit the active project load.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "portfolio_capacity_fit",
+            "node_id": "portfolio_review",
+            "order": 20,
+            "review_cadence_days": 14,
+            "subject_scope": "portfolio",
+            "tags": [],
+            "temporal_class": "periodic_review",
+            "text": "I have enough realistic capacity for the active project load.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "portfolio_attention_balance",
+                "false_explanation": "Attention is currently fragmented across too many active priorities.",
+                "false_points": -2.0,
+                "rationale": "This directly measures concentration versus portfolio fragmentation.",
+                "role": "primary",
+                "true_explanation": "Attention is currently concentrated across a manageable set of priorities.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "portfolio_attention_balance",
+            "node_id": "portfolio_review",
+            "order": 30,
+            "review_cadence_days": 14,
+            "subject_scope": "portfolio",
+            "tags": [],
+            "temporal_class": "periodic_review",
+            "text": "My attention is concentrated across a manageable number of active priorities.",
+            "true_answer_text": ""
+          }
+        ],
+        "root_node_id": "portfolio_review",
+        "schema_version": "1.0",
+        "source_package_version": "0.6.0",
+        "tags": [],
+        "template_id": "template_portfolio_fit_portfolio_review",
+        "title": "Portfolio Fit"
+      },
+      "title": "Portfolio Fit"
+    },
+    {
+      "component_id": "project_health",
+      "parameterized": true,
+      "root_order": 10,
+      "target_role": "projects",
+      "template": {
+        "attributes": [
+          {
+            "archived": false,
+            "attribute_class": "project_health",
+            "concept_id": "alignment",
+            "description": "How clearly a project is connected to a worthwhile current purpose.",
+            "group": "Project health",
+            "high_label": "strong current purpose alignment",
+            "id": "project_purpose_alignment",
+            "low_label": "weak current purpose alignment",
+            "order": 70,
+            "subject_scope": "project",
+            "title": "Project Purpose Alignment"
+          },
+          {
+            "archived": false,
+            "attribute_class": "project_health",
+            "concept_id": "clarity",
+            "description": "How clearly a project's next actions, outcomes, and assumptions are defined.",
+            "group": "Project health",
+            "high_label": "clear actions, outcomes, and assumptions",
+            "id": "project_clarity",
+            "low_label": "unclear actions, outcomes, or assumptions",
+            "order": 80,
+            "subject_scope": "project",
+            "title": "Project Clarity"
+          },
+          {
+            "archived": false,
+            "attribute_class": "project_health",
+            "concept_id": "readiness",
+            "description": "Whether the next phase has the ownership, resources, and preparation needed.",
+            "group": "Project health",
+            "high_label": "strong readiness for the next phase",
+            "id": "project_readiness",
+            "low_label": "limited readiness for the next phase",
+            "order": 90,
+            "subject_scope": "project",
+            "title": "Project Readiness"
+          },
+          {
+            "archived": false,
+            "attribute_class": "project_health",
+            "concept_id": "momentum",
+            "description": "Whether the project has recent progress and a practical path to continue.",
+            "group": "Project health",
+            "high_label": "strong recent and repeatable movement",
+            "id": "project_momentum",
+            "low_label": "limited recent or repeatable movement",
+            "order": 100,
+            "subject_scope": "project",
+            "title": "Project Momentum"
+          },
+          {
+            "archived": false,
+            "attribute_class": "project_health",
+            "concept_id": "sustainability",
+            "description": "Whether the project's expected pace and workload can continue without crisis borrowing.",
+            "group": "Project health",
+            "high_label": "a pace and workload that appear sustainable",
+            "id": "project_sustainability",
+            "low_label": "a pace or workload that is difficult to sustain",
+            "order": 110,
+            "subject_scope": "project",
+            "title": "Project Sustainability"
+          },
+          {
+            "archived": false,
+            "attribute_class": "project_health",
+            "concept_id": "risk",
+            "description": "How visible the project's assumptions and likely near-term obstacles are.",
+            "group": "Project health",
+            "high_label": "important assumptions and obstacles are visible",
+            "id": "project_risk_awareness",
+            "low_label": "important assumptions and obstacles remain hidden",
+            "order": 120,
+            "subject_scope": "project",
+            "title": "Project Risk Awareness"
+          },
+          {
+            "archived": false,
+            "attribute_class": "project_health",
+            "concept_id": "structure",
+            "description": "Whether success criteria, resources, and cadence give the project useful structure.",
+            "group": "Project health",
+            "high_label": "strong operational structure for continued work",
+            "id": "project_structural_readiness",
+            "low_label": "limited operational structure for continued work",
+            "order": 130,
+            "subject_scope": "project",
+            "title": "Project Structural Readiness"
+          }
+        ],
+        "author": "",
+        "content_sha256": "1C89C4584495133723A0244CE7393B872278DD09763F14F8F5E74914E495896E",
+        "created_at": "2026-08-10T00:00:00Z",
+        "description": "Purpose, clarity, readiness, momentum, sustainability, risk, and structure.",
+        "nodes": [
+          {
+            "archived": false,
+            "description": "A project-health scorecard that remains distinct from personal capacity.",
+            "id": "first_project",
+            "kind": "project",
+            "order": 10,
+            "parent_id": null,
+            "title": "First Meaningful Project"
+          },
+          {
+            "archived": false,
+            "description": "",
+            "id": "first_project_purpose",
+            "kind": "category",
+            "order": 10,
+            "parent_id": "first_project",
+            "title": "Purpose"
+          },
+          {
+            "archived": false,
+            "description": "",
+            "id": "first_project_clarity",
+            "kind": "category",
+            "order": 20,
+            "parent_id": "first_project",
+            "title": "Clarity"
+          },
+          {
+            "archived": false,
+            "description": "",
+            "id": "first_project_readiness",
+            "kind": "category",
+            "order": 30,
+            "parent_id": "first_project",
+            "title": "Readiness"
+          },
+          {
+            "archived": false,
+            "description": "",
+            "id": "first_project_momentum",
+            "kind": "category",
+            "order": 40,
+            "parent_id": "first_project",
+            "title": "Momentum"
+          },
+          {
+            "archived": false,
+            "description": "",
+            "id": "first_project_sustainability",
+            "kind": "category",
+            "order": 50,
+            "parent_id": "first_project",
+            "title": "Sustainability"
+          }
+        ],
+        "questions": [
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_clarity",
+                "false_explanation": "The project currently lacks a clear next concrete action.",
+                "false_points": -2.0,
+                "rationale": "A known next action is direct evidence of operational project clarity.",
+                "role": "primary",
+                "true_explanation": "The project has a clear next concrete action.",
+                "true_points": 2.0
+              },
+              {
+                "attribute_id": "project_momentum",
+                "false_explanation": "An unclear next action is likely to constrain momentum.",
+                "false_points": -1.0,
+                "rationale": "A clear next action supports momentum but does not prove recent progress.",
+                "role": "secondary",
+                "true_explanation": "A clear next action supports continued momentum.",
+                "true_points": 1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_clarity_next",
+            "node_id": "first_project_clarity",
+            "order": 10,
+            "review_cadence_days": 14,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "The next concrete action is clear.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_momentum",
+                "false_explanation": "The project lacks recent meaningful progress.",
+                "false_points": -2.0,
+                "rationale": "Recent meaningful progress is direct evidence of project momentum.",
+                "role": "primary",
+                "true_explanation": "The project has recent meaningful progress.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_momentum_progress",
+            "node_id": "first_project_momentum",
+            "order": 10,
+            "review_cadence_days": 14,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "periodic_review",
+            "text": "Meaningful progress has occurred recently.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_purpose_alignment",
+                "false_explanation": "The project currently lacks a clear meaningful purpose connection.",
+                "false_points": -2.0,
+                "rationale": "Directly tests whether this project has personally meaningful purpose.",
+                "role": "primary",
+                "true_explanation": "The project currently has a meaningful purpose connection.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_purpose_meaning",
+            "node_id": "first_project_purpose",
+            "order": 10,
+            "review_cadence_days": 30,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "This project is connected to an outcome that matters to me.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_readiness",
+                "false_explanation": "The next phase lacks a clear minimum-resource definition.",
+                "false_points": -2.0,
+                "rationale": "Identified minimum resources are direct evidence of phase readiness.",
+                "role": "primary",
+                "true_explanation": "The minimum resources for the next phase are identified.",
+                "true_points": 2.0
+              },
+              {
+                "attribute_id": "project_structural_readiness",
+                "false_explanation": "Unclear resources limit project structure.",
+                "false_points": -1.0,
+                "rationale": "Resource definition adds structure to the next phase.",
+                "role": "secondary",
+                "true_explanation": "Resource requirements add structure to the project plan.",
+                "true_points": 1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_readiness_resources",
+            "node_id": "first_project_readiness",
+            "order": 10,
+            "review_cadence_days": 14,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "The minimum resources needed for the next phase are identified.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_sustainability",
+                "false_explanation": "The expected pace currently depends on crisis energy.",
+                "false_points": -2.0,
+                "rationale": "A non-crisis pace is direct evidence of project sustainability.",
+                "role": "primary",
+                "true_explanation": "The expected pace is sustainable without crisis energy.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_sustainability_pace",
+            "node_id": "first_project_sustainability",
+            "order": 10,
+            "review_cadence_days": 30,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "The expected pace is sustainable without relying on crisis energy.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_clarity",
+                "false_explanation": "The project does not yet have recognizable success criteria.",
+                "false_points": -1.0,
+                "rationale": "Recognizable success criteria are direct evidence of project clarity.",
+                "role": "primary",
+                "true_explanation": "The project has recognizable success criteria.",
+                "true_points": 2.0
+              },
+              {
+                "attribute_id": "project_structural_readiness",
+                "false_explanation": "Missing success criteria limit project structure.",
+                "false_points": -1.0,
+                "rationale": "Success criteria provide some structural support for planning and review.",
+                "role": "secondary",
+                "true_explanation": "Success criteria add structure to the project.",
+                "true_points": 1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_clarity_success",
+            "node_id": "first_project_clarity",
+            "order": 20,
+            "review_cadence_days": 14,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "Success is defined in a way I can recognize.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_momentum",
+                "false_explanation": "The project lacks a realistic recurring cadence.",
+                "false_points": -1.0,
+                "rationale": "A realistic cadence supports continued movement.",
+                "role": "primary",
+                "true_explanation": "The project has a realistic recurring cadence.",
+                "true_points": 1.0
+              },
+              {
+                "attribute_id": "project_structural_readiness",
+                "false_explanation": "The lack of cadence limits operational structure.",
+                "false_points": -1.0,
+                "rationale": "A recurring cadence is secondary evidence of project structure.",
+                "role": "secondary",
+                "true_explanation": "The project cadence adds operational structure.",
+                "true_points": 1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_momentum_cadence",
+            "node_id": "first_project_momentum",
+            "order": 20,
+            "review_cadence_days": 14,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "There is a realistic recurring cadence for this project.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_purpose_alignment",
+                "false_explanation": "The project does not yet have a clear current rationale for receiving time.",
+                "false_points": -1.0,
+                "rationale": "A timely rationale is primary evidence of project-purpose alignment.",
+                "role": "primary",
+                "true_explanation": "The project has a current, explainable reason for receiving time.",
+                "true_points": 2.0
+              },
+              {
+                "attribute_id": "project_clarity",
+                "false_explanation": "An unclear rationale limits current project clarity.",
+                "false_points": -1.0,
+                "rationale": "A clear rationale supports, but does not by itself establish, operational clarity.",
+                "role": "secondary",
+                "true_explanation": "The project rationale adds some clarity to current decisions.",
+                "true_points": 1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_purpose_explain",
+            "node_id": "first_project_purpose",
+            "order": 20,
+            "review_cadence_days": 30,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "I can explain why this project deserves time now.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_readiness",
+                "false_explanation": "The next action lacks clear accountable ownership.",
+                "false_points": -2.0,
+                "rationale": "Clear ownership is a project-readiness condition, not a personal-agency trait.",
+                "role": "primary",
+                "true_explanation": "The next action has clear accountable ownership.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_readiness_owner",
+            "node_id": "first_project_readiness",
+            "order": 20,
+            "review_cadence_days": 14,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "An accountable human owner is clear for the next action.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_sustainability",
+                "false_explanation": "Allocated capacity may not fit the project's expected workload.",
+                "false_points": -1.0,
+                "rationale": "Workload-capacity fit directly affects project sustainability.",
+                "role": "primary",
+                "true_explanation": "Allocated capacity currently fits the project's expected workload.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_sustainability_capacity",
+            "node_id": "first_project_sustainability",
+            "order": 20,
+            "review_cadence_days": 30,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "The workload expected from this project fits the capacity allocated to it.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_clarity",
+                "false_explanation": "Important assumptions have been named, which supports clarity.",
+                "false_points": 1.0,
+                "rationale": "Unnamed assumptions directly reduce clarity.",
+                "role": "primary",
+                "true_explanation": "Unnamed assumptions currently limit project clarity.",
+                "true_points": -2.0
+              },
+              {
+                "attribute_id": "project_risk_awareness",
+                "false_explanation": "Named assumptions make project risks easier to examine.",
+                "false_points": 1.0,
+                "rationale": "Naming assumptions is secondary evidence of risk awareness.",
+                "role": "secondary",
+                "true_explanation": "Unnamed assumptions leave project risks less visible.",
+                "true_points": -1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_clarity_assumptions",
+            "node_id": "first_project_clarity",
+            "order": 30,
+            "review_cadence_days": 14,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "Important assumptions remain unnamed.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_momentum",
+                "false_explanation": "The project lacks a clear restart path after interruption.",
+                "false_points": -1.0,
+                "rationale": "A restart path reduces the momentum cost of interruption.",
+                "role": "primary",
+                "true_explanation": "The project can restart after interruption without rediscovery.",
+                "true_points": 1.0
+              },
+              {
+                "attribute_id": "project_readiness",
+                "false_explanation": "Missing restart instructions limit continued readiness.",
+                "false_points": -1.0,
+                "rationale": "Restartability is secondary evidence that the project is prepared to continue.",
+                "role": "secondary",
+                "true_explanation": "The restart path supports continued readiness.",
+                "true_points": 1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_momentum_restart",
+            "node_id": "first_project_momentum",
+            "order": 30,
+            "review_cadence_days": 14,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "The project has a clear restart path after an interruption.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_purpose_alignment",
+                "false_explanation": "The project's current value may depend heavily on external recognition.",
+                "false_points": -1.0,
+                "rationale": "Intrinsic value is supporting evidence that project purpose is durable.",
+                "role": "primary",
+                "true_explanation": "The project's value is not dependent on external recognition.",
+                "true_points": 1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_purpose_intrinsic",
+            "node_id": "first_project_purpose",
+            "order": 30,
+            "review_cadence_days": 30,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "The project would still feel worthwhile without external recognition.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_risk_awareness",
+                "false_explanation": "The most likely near-term obstacle has not yet been acknowledged.",
+                "false_points": -2.0,
+                "rationale": "Acknowledging the most likely obstacle directly measures project-risk awareness.",
+                "role": "primary",
+                "true_explanation": "The most likely near-term obstacle is visible.",
+                "true_points": 2.0
+              },
+              {
+                "attribute_id": "project_readiness",
+                "false_explanation": "An unacknowledged obstacle limits preparation for the next phase.",
+                "false_points": -1.0,
+                "rationale": "Visible obstacles support readiness planning but do not prove readiness alone.",
+                "role": "secondary",
+                "true_explanation": "Visible obstacles support preparation for the next phase.",
+                "true_points": 1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_readiness_obstacles",
+            "node_id": "first_project_readiness",
+            "order": 30,
+            "review_cadence_days": 14,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "The most likely near-term obstacle has been acknowledged.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_sustainability",
+                "false_explanation": "The next phase currently borrows from maintenance or recovery.",
+                "false_points": -2.0,
+                "rationale": "A phase that does not borrow from maintenance or recovery is more sustainable.",
+                "role": "primary",
+                "true_explanation": "The next phase does not depend on neglected maintenance or recovery.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_sustainability_continue",
+            "node_id": "first_project_sustainability",
+            "order": 30,
+            "review_cadence_days": 30,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "The next phase can continue without depending on neglected maintenance or recovery.",
+            "true_answer_text": ""
+          }
+        ],
+        "root_node_id": "first_project",
+        "schema_version": "1.0",
+        "source_package_version": "0.6.0",
+        "tags": [],
+        "template_id": "template_project_health_first_project",
+        "title": "Project Health"
+      },
+      "title": "Project Health"
+    }
+  ],
+  "content_sha256": "CC4785A0ECD4C2977B966C5946E14FC726BCF2AF98597FEDF24AEE3100DE2728",
+  "created_at": "2026-08-10T00:00:00Z",
+  "description": "The complete standard workspace composition from the three core packs.",
+  "limitations": [
+    "Scores depend on the configured questions, explicit points, completeness, and current answers.",
+    "Structural quality checks are not psychometric validation.",
+    "This pack provides transparent self-report structure, not diagnosis or objective truth."
+  ],
+  "minimum_package_version": "0.6.0",
+  "pack_id": "core_meaning_workspace",
+  "pack_version": "1.0.0",
+  "purpose": "Reproduce the existing trusted standard workspace through transparent modular definitions.",
+  "quality": {
+    "measure_count": 16,
+    "node_count": 8,
+    "primary_contribution_count": 36,
+    "question_count": 36,
+    "reverse_scored_question_count": 6,
+    "secondary_contribution_count": 8,
+    "structural_only": true,
+    "warning_count": 0
+  },
+  "schema_version": "1.0",
+  "source_package_version": "0.6.0",
+  "tags": [
+    "core",
+    "person",
+    "portfolio",
+    "project"
+  ],
+  "title": "Core Meaning Workspace"
+}

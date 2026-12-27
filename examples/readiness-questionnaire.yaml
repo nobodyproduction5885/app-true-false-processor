@@ -1,0 +1,51 @@
+schema_version: "1.0"
+id: audit-readiness
+version: "1.0.0"
+rules_version: "2026-07-18"
+title: Audit preparation readiness
+purpose: Identify documentation, evidence, and ownership gaps before a human audit-readiness review.
+high_stakes: false
+description: A small example showing explicit yes/no rules and explanations.
+decision_support_notice: Results are decision support only and require human review.
+questions:
+  - id: controls_documented
+    text: Are the relevant controls documented?
+    required: true
+  - id: evidence_available
+    text: Is current evidence available for each control?
+    required: true
+  - id: owner_assigned
+    text: Is an accountable owner assigned?
+    required: true
+outcomes:
+  - id: ready_for_review
+    title: Ready for human review
+    summary: Documentation, evidence, and ownership are all reported as present.
+    status: review_required
+    severity: info
+  - id: evidence_gap
+    title: Evidence gap
+    summary: At least one required evidence condition is explicitly absent.
+    status: incomplete
+    severity: high
+rules:
+  - id: R-READY
+    description: All readiness conditions are true.
+    match: all
+    priority: 10
+    outcome_id: ready_for_review
+    conditions:
+      - question_id: controls_documented
+        equals: "true"
+      - question_id: evidence_available
+        equals: "true"
+      - question_id: owner_assigned
+        equals: "true"
+  - id: R-EVIDENCE-GAP
+    description: Evidence is explicitly unavailable.
+    match: all
+    priority: 20
+    outcome_id: evidence_gap
+    conditions:
+      - question_id: evidence_available
+        equals: "false"

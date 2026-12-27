@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.dev/schemas/true-false-processor/workspace-v1.schema.json",
+  "title": "True/False Processor Meaning Workspace v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "title",
+    "description",
+    "human_id",
+    "revision",
+    "created_at",
+    "updated_at",
+    "nodes",
+    "attributes",
+    "questions"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "id": {"$ref": "#/$defs/id"},
+    "title": {"$ref": "#/$defs/non_empty_string"},
+    "description": {"type": "string"},
+    "human_id": {"$ref": "#/$defs/id"},
+    "revision": {"type": "integer", "minimum": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/node"}
+    },
+    "attributes": {
+      "type": "array",
+      "minItems": 0,
+      "items": {"$ref": "#/$defs/attribute"}
+    },
+    "questions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/question"}
+    },
+    "installed_packs": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/installed_pack"}
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+    },
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "parent_id",
+        "description",
+        "order",
+        "archived"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["human", "domain", "project", "category"]},
+        "title": {"$ref": "#/$defs/non_empty_string"},
+        "parent_id": {
+          "oneOf": [
+            {"$ref": "#/$defs/id"},
+            {"type": "null"}
+          ]
+        },
+        "description": {"type": "string"},
+        "order": {"type": "integer"},
+        "archived": {"type": "boolean"}
+      }
+    },
+    "attribute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "group", "description", "order"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "title": {"$ref": "#/$defs/non_empty_string"},
+        "group": {"$ref": "#/$defs/non_empty_string"},
+        "description": {"type": "string"},
+        "order": {"type": "integer"},
+        "concept_id": {"$ref": "#/$defs/id"},
+        "attribute_class": {
+          "enum": [
+            "personal_disposition",
+            "operating_capacity",
+            "project_health",
+            "portfolio_fit",
+            "relationship_fit",
+            "legacy_mixed"
+          ]
+        },
+        "subject_scope": {
+          "enum": ["person", "project", "portfolio", "relationship", "legacy"]
+        },
+        "low_label": {"$ref": "#/$defs/non_empty_string"},
+        "high_label": {"$ref": "#/$defs/non_empty_string"},
+        "archived": {"type": "boolean"}
+      }
+    },
+    "contribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["attribute_id", "true_points", "false_points"],
+      "properties": {
+        "attribute_id": {"$ref": "#/$defs/id"},
+        "true_points": {"type": "number", "minimum": -10, "maximum": 10},
+        "false_points": {"type": "number", "minimum": -10, "maximum": 10},
+        "role": {"enum": ["primary", "secondary", "legacy_unspecified"]},
+        "rationale": {"type": "string"},
+        "true_explanation": {"type": "string"},
+        "false_explanation": {"type": "string"}
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "node_id",
+        "text",
+        "description",
+        "order",
+        "active",
+        "tags",
+        "contributions"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "node_id": {"$ref": "#/$defs/id"},
+        "text": {"$ref": "#/$defs/non_empty_string"},
+        "description": {"type": "string"},
+        "order": {"type": "integer"},
+        "active": {"type": "boolean"},
+        "tags": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/non_empty_string"},
+          "uniqueItems": true
+        },
+        "subject_scope": {
+          "enum": ["person", "project", "portfolio", "relationship", "legacy"]
+        },
+        "temporal_class": {
+          "enum": [
+            "persistent_tendency",
+            "current_habit",
+            "current_state",
+            "milestone",
+            "periodic_review",
+            "event_observation",
+            "legacy_unspecified"
+          ]
+        },
+        "review_cadence_days": {
+          "oneOf": [
+            {"type": "integer", "minimum": 1, "maximum": 3650},
+            {"type": "null"}
+          ]
+        },
+        "true_answer_text": {"type": "string"},
+        "false_answer_text": {"type": "string"},
+        "contributions": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/contribution"}
+        }
+      }
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[A-F0-9]{64}$"
+    },
+    "installed_pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "installation_id",
+        "pack_id",
+        "pack_version",
+        "content_sha256",
+        "installed_at",
+        "component_ids",
+        "root_node_ids",
+        "source_kind",
+        "source_package_version",
+        "definition_sha256",
+        "component_definition_hashes",
+        "definition_fingerprints"
+      ],
+      "properties": {
+        "installation_id": {"$ref": "#/$defs/id"},
+        "pack_id": {"$ref": "#/$defs/id"},
+        "pack_version": {"$ref": "#/$defs/version"},
+        "content_sha256": {"$ref": "#/$defs/sha256"},
+        "installed_at": {"type": "string", "format": "date-time"},
+        "component_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/id"},
+          "uniqueItems": true
+        },
+        "root_node_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/id"},
+          "uniqueItems": true
+        },
+        "source_kind": {"enum": ["builtin", "local"]},
+        "source_package_version": {"$ref": "#/$defs/version"},
+        "definition_sha256": {"$ref": "#/$defs/sha256"},
+        "component_definition_hashes": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/id"},
+          "additionalProperties": {"$ref": "#/$defs/sha256"}
+        },
+        "definition_fingerprints": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/definition_fingerprint"}
+        }
+      }
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$"
+    },
+    "definition_fingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "id", "content_sha256"],
+      "properties": {
+        "kind": {"enum": ["node", "measure", "question"]},
+        "id": {"$ref": "#/$defs/id"},
+        "content_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    }
+  }
+}

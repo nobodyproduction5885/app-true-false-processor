@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.dev/schemas/true-false-processor/workspace-backup-manifest-v1.schema.json",
+  "title": "True/False Processor Workspace Backup Manifest v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "backup_id",
+    "source_package_version",
+    "workspace_id",
+    "created_at",
+    "snapshot_count",
+    "members"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "backup_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,127}$"
+    },
+    "source_package_version": {"type": "string", "minLength": 1},
+    "workspace_id": {"type": "string", "minLength": 1},
+    "created_at": {"type": "string", "format": "date-time"},
+    "snapshot_count": {"type": "integer", "minimum": 0},
+    "members": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 1023,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/member"}
+    }
+  },
+  "$defs": {
+    "member": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "size", "sha256"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^(workspace\\.json|responses\\.json|follow-through\\.json|snapshots/[a-z0-9][a-z0-9_.-]{0,191}\\.json)$"
+        },
+        "size": {"type": "integer", "minimum": 0, "maximum": 16777216},
+        "sha256": {"type": "string", "pattern": "^[A-F0-9]{64}$"}
+      }
+    }
+  }
+}

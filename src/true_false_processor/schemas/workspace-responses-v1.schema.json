@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.dev/schemas/true-false-processor/workspace-responses-v1.schema.json",
+  "title": "True/False Processor Workspace Responses v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "workspace_id",
+    "workspace_revision",
+    "revision",
+    "updated_at",
+    "values"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "workspace_id": {"type": "string", "minLength": 1},
+    "workspace_revision": {"type": "integer", "minimum": 1},
+    "revision": {"type": "integer", "minimum": 1},
+    "updated_at": {"type": "string", "format": "date-time"},
+    "values": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/answer"}
+    },
+    "events": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/response_event"},
+      "default": []
+    },
+    "review_sessions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/review_session"},
+      "default": []
+    },
+    "event_history_start_revision": {
+      "oneOf": [
+        {"type": "integer", "minimum": 1},
+        {"type": "null"}
+      ],
+      "default": null
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,127}$"
+    },
+    "answer": {
+      "enum": ["true", "false", "unanswered"]
+    },
+    "response_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "question_id",
+        "previous_value",
+        "value",
+        "kind",
+        "reviewed_at",
+        "response_revision",
+        "origin",
+        "session_id"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "question_id": {"$ref": "#/$defs/id"},
+        "previous_value": {"$ref": "#/$defs/answer"},
+        "value": {"$ref": "#/$defs/answer"},
+        "kind": {"enum": ["changed", "reaffirmed", "cleared"]},
+        "reviewed_at": {"type": "string", "format": "date-time"},
+        "response_revision": {"type": "integer", "minimum": 2},
+        "origin": {"enum": ["browser", "cli", "api", "legacy_untracked"]},
+        "session_id": {
+          "oneOf": [
+            {"$ref": "#/$defs/id"},
+            {"type": "null"}
+          ]
+        }
+      }
+    },
+    "review_session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "node_id",
+        "node_path",
+        "mode",
+        "question_ids",
+        "started_at",
+        "start_response_revision",
+        "status",
+        "completed_at",
+        "end_response_revision",
+        "reviewed_question_ids",
+        "changed_count",
+        "reaffirmed_count",
+        "cleared_count",
+        "unanswered_count"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "node_id": {"$ref": "#/$defs/id"},
+        "node_path": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "mode": {"enum": ["due", "unanswered", "due_or_unanswered", "all"]},
+        "question_ids": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/id"},
+          "uniqueItems": true
+        },
+        "started_at": {"type": "string", "format": "date-time"},
+        "start_response_revision": {"type": "integer", "minimum": 1},
+        "status": {"enum": ["active", "completed", "abandoned"]},
+        "completed_at": {
+          "oneOf": [
+            {"type": "string", "format": "date-time"},
+            {"type": "null"}
+          ]
+        },
+        "end_response_revision": {
+          "oneOf": [
+            {"type": "integer", "minimum": 1},
+            {"type": "null"}
+          ]
+        },
+        "reviewed_question_ids": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/id"},
+          "uniqueItems": true
+        },
+        "changed_count": {"type": "integer", "minimum": 0},
+        "reaffirmed_count": {"type": "integer", "minimum": 0},
+        "cleared_count": {"type": "integer", "minimum": 0},
+        "unanswered_count": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

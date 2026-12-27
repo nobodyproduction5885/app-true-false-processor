@@ -1,0 +1,203 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.dev/schemas/true-false-processor/workspace-template-v1.schema.json",
+  "title": "True/False Processor Workspace Template v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "template_id",
+    "title",
+    "description",
+    "author",
+    "tags",
+    "source_package_version",
+    "created_at",
+    "root_node_id",
+    "nodes",
+    "attributes",
+    "questions",
+    "content_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "template_id": {"$ref": "#/$defs/id"},
+    "title": {"$ref": "#/$defs/non_empty_string"},
+    "description": {"type": "string"},
+    "author": {"type": "string"},
+    "tags": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/non_empty_string"},
+      "uniqueItems": true
+    },
+    "source_package_version": {"$ref": "#/$defs/non_empty_string"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "root_node_id": {"$ref": "#/$defs/id"},
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/node"}
+    },
+    "attributes": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/attribute"}
+    },
+    "questions": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/question"}
+    },
+    "content_sha256": {
+      "type": "string",
+      "pattern": "^[A-F0-9]{64}$"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+    },
+    "non_empty_string": {
+      "type": "string",
+      "minLength": 1
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "kind", "title", "parent_id", "description", "order", "archived"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "kind": {"enum": ["domain", "project", "category"]},
+        "title": {"$ref": "#/$defs/non_empty_string"},
+        "parent_id": {
+          "oneOf": [
+            {"$ref": "#/$defs/id"},
+            {"type": "null"}
+          ]
+        },
+        "description": {"type": "string"},
+        "order": {"type": "integer"},
+        "archived": {"type": "boolean"}
+      }
+    },
+    "attribute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "group",
+        "description",
+        "order",
+        "concept_id",
+        "attribute_class",
+        "subject_scope",
+        "low_label",
+        "high_label"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "title": {"$ref": "#/$defs/non_empty_string"},
+        "group": {"$ref": "#/$defs/non_empty_string"},
+        "description": {"type": "string"},
+        "order": {"type": "integer"},
+        "concept_id": {"$ref": "#/$defs/id"},
+        "attribute_class": {
+          "enum": [
+            "personal_disposition",
+            "operating_capacity",
+            "project_health",
+            "portfolio_fit",
+            "relationship_fit",
+            "legacy_mixed"
+          ]
+        },
+        "subject_scope": {
+          "enum": ["person", "project", "portfolio", "relationship", "legacy"]
+        },
+        "low_label": {"$ref": "#/$defs/non_empty_string"},
+        "high_label": {"$ref": "#/$defs/non_empty_string"},
+        "archived": {"type": "boolean"}
+      }
+    },
+    "contribution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "attribute_id",
+        "true_points",
+        "false_points",
+        "role",
+        "rationale",
+        "true_explanation",
+        "false_explanation"
+      ],
+      "properties": {
+        "attribute_id": {"$ref": "#/$defs/id"},
+        "true_points": {"type": "number", "minimum": -10, "maximum": 10},
+        "false_points": {"type": "number", "minimum": -10, "maximum": 10},
+        "role": {"enum": ["primary", "secondary", "legacy_unspecified"]},
+        "rationale": {"type": "string"},
+        "true_explanation": {"type": "string"},
+        "false_explanation": {"type": "string"}
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "node_id",
+        "text",
+        "description",
+        "order",
+        "active",
+        "tags",
+        "subject_scope",
+        "temporal_class",
+        "review_cadence_days",
+        "true_answer_text",
+        "false_answer_text",
+        "contributions"
+      ],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "node_id": {"$ref": "#/$defs/id"},
+        "text": {"$ref": "#/$defs/non_empty_string"},
+        "description": {"type": "string"},
+        "order": {"type": "integer"},
+        "active": {"type": "boolean"},
+        "tags": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/non_empty_string"},
+          "uniqueItems": true
+        },
+        "subject_scope": {
+          "enum": ["person", "project", "portfolio", "relationship", "legacy"]
+        },
+        "temporal_class": {
+          "enum": [
+            "persistent_tendency",
+            "current_habit",
+            "current_state",
+            "milestone",
+            "periodic_review",
+            "event_observation",
+            "legacy_unspecified"
+          ]
+        },
+        "review_cadence_days": {
+          "oneOf": [
+            {"type": "integer", "minimum": 1, "maximum": 3650},
+            {"type": "null"}
+          ]
+        },
+        "true_answer_text": {"type": "string"},
+        "false_answer_text": {"type": "string"},
+        "contributions": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/contribution"}
+        }
+      }
+    }
+  }
+}

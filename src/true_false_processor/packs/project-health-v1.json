@@ -1,0 +1,652 @@
+{
+  "author": "Nobodyworld",
+  "components": [
+    {
+      "component_id": "project_health",
+      "parameterized": true,
+      "root_order": 10,
+      "target_role": "projects",
+      "template": {
+        "attributes": [
+          {
+            "archived": false,
+            "attribute_class": "project_health",
+            "concept_id": "alignment",
+            "description": "How clearly a project is connected to a worthwhile current purpose.",
+            "group": "Project health",
+            "high_label": "strong current purpose alignment",
+            "id": "project_purpose_alignment",
+            "low_label": "weak current purpose alignment",
+            "order": 70,
+            "subject_scope": "project",
+            "title": "Project Purpose Alignment"
+          },
+          {
+            "archived": false,
+            "attribute_class": "project_health",
+            "concept_id": "clarity",
+            "description": "How clearly a project's next actions, outcomes, and assumptions are defined.",
+            "group": "Project health",
+            "high_label": "clear actions, outcomes, and assumptions",
+            "id": "project_clarity",
+            "low_label": "unclear actions, outcomes, or assumptions",
+            "order": 80,
+            "subject_scope": "project",
+            "title": "Project Clarity"
+          },
+          {
+            "archived": false,
+            "attribute_class": "project_health",
+            "concept_id": "readiness",
+            "description": "Whether the next phase has the ownership, resources, and preparation needed.",
+            "group": "Project health",
+            "high_label": "strong readiness for the next phase",
+            "id": "project_readiness",
+            "low_label": "limited readiness for the next phase",
+            "order": 90,
+            "subject_scope": "project",
+            "title": "Project Readiness"
+          },
+          {
+            "archived": false,
+            "attribute_class": "project_health",
+            "concept_id": "momentum",
+            "description": "Whether the project has recent progress and a practical path to continue.",
+            "group": "Project health",
+            "high_label": "strong recent and repeatable movement",
+            "id": "project_momentum",
+            "low_label": "limited recent or repeatable movement",
+            "order": 100,
+            "subject_scope": "project",
+            "title": "Project Momentum"
+          },
+          {
+            "archived": false,
+            "attribute_class": "project_health",
+            "concept_id": "sustainability",
+            "description": "Whether the project's expected pace and workload can continue without crisis borrowing.",
+            "group": "Project health",
+            "high_label": "a pace and workload that appear sustainable",
+            "id": "project_sustainability",
+            "low_label": "a pace or workload that is difficult to sustain",
+            "order": 110,
+            "subject_scope": "project",
+            "title": "Project Sustainability"
+          },
+          {
+            "archived": false,
+            "attribute_class": "project_health",
+            "concept_id": "risk",
+            "description": "How visible the project's assumptions and likely near-term obstacles are.",
+            "group": "Project health",
+            "high_label": "important assumptions and obstacles are visible",
+            "id": "project_risk_awareness",
+            "low_label": "important assumptions and obstacles remain hidden",
+            "order": 120,
+            "subject_scope": "project",
+            "title": "Project Risk Awareness"
+          },
+          {
+            "archived": false,
+            "attribute_class": "project_health",
+            "concept_id": "structure",
+            "description": "Whether success criteria, resources, and cadence give the project useful structure.",
+            "group": "Project health",
+            "high_label": "strong operational structure for continued work",
+            "id": "project_structural_readiness",
+            "low_label": "limited operational structure for continued work",
+            "order": 130,
+            "subject_scope": "project",
+            "title": "Project Structural Readiness"
+          }
+        ],
+        "author": "",
+        "content_sha256": "1C89C4584495133723A0244CE7393B872278DD09763F14F8F5E74914E495896E",
+        "created_at": "2026-08-10T00:00:00Z",
+        "description": "Purpose, clarity, readiness, momentum, sustainability, risk, and structure.",
+        "nodes": [
+          {
+            "archived": false,
+            "description": "A project-health scorecard that remains distinct from personal capacity.",
+            "id": "first_project",
+            "kind": "project",
+            "order": 10,
+            "parent_id": null,
+            "title": "First Meaningful Project"
+          },
+          {
+            "archived": false,
+            "description": "",
+            "id": "first_project_purpose",
+            "kind": "category",
+            "order": 10,
+            "parent_id": "first_project",
+            "title": "Purpose"
+          },
+          {
+            "archived": false,
+            "description": "",
+            "id": "first_project_clarity",
+            "kind": "category",
+            "order": 20,
+            "parent_id": "first_project",
+            "title": "Clarity"
+          },
+          {
+            "archived": false,
+            "description": "",
+            "id": "first_project_readiness",
+            "kind": "category",
+            "order": 30,
+            "parent_id": "first_project",
+            "title": "Readiness"
+          },
+          {
+            "archived": false,
+            "description": "",
+            "id": "first_project_momentum",
+            "kind": "category",
+            "order": 40,
+            "parent_id": "first_project",
+            "title": "Momentum"
+          },
+          {
+            "archived": false,
+            "description": "",
+            "id": "first_project_sustainability",
+            "kind": "category",
+            "order": 50,
+            "parent_id": "first_project",
+            "title": "Sustainability"
+          }
+        ],
+        "questions": [
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_clarity",
+                "false_explanation": "The project currently lacks a clear next concrete action.",
+                "false_points": -2.0,
+                "rationale": "A known next action is direct evidence of operational project clarity.",
+                "role": "primary",
+                "true_explanation": "The project has a clear next concrete action.",
+                "true_points": 2.0
+              },
+              {
+                "attribute_id": "project_momentum",
+                "false_explanation": "An unclear next action is likely to constrain momentum.",
+                "false_points": -1.0,
+                "rationale": "A clear next action supports momentum but does not prove recent progress.",
+                "role": "secondary",
+                "true_explanation": "A clear next action supports continued momentum.",
+                "true_points": 1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_clarity_next",
+            "node_id": "first_project_clarity",
+            "order": 10,
+            "review_cadence_days": 14,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "The next concrete action is clear.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_momentum",
+                "false_explanation": "The project lacks recent meaningful progress.",
+                "false_points": -2.0,
+                "rationale": "Recent meaningful progress is direct evidence of project momentum.",
+                "role": "primary",
+                "true_explanation": "The project has recent meaningful progress.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_momentum_progress",
+            "node_id": "first_project_momentum",
+            "order": 10,
+            "review_cadence_days": 14,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "periodic_review",
+            "text": "Meaningful progress has occurred recently.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_purpose_alignment",
+                "false_explanation": "The project currently lacks a clear meaningful purpose connection.",
+                "false_points": -2.0,
+                "rationale": "Directly tests whether this project has personally meaningful purpose.",
+                "role": "primary",
+                "true_explanation": "The project currently has a meaningful purpose connection.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_purpose_meaning",
+            "node_id": "first_project_purpose",
+            "order": 10,
+            "review_cadence_days": 30,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "This project is connected to an outcome that matters to me.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_readiness",
+                "false_explanation": "The next phase lacks a clear minimum-resource definition.",
+                "false_points": -2.0,
+                "rationale": "Identified minimum resources are direct evidence of phase readiness.",
+                "role": "primary",
+                "true_explanation": "The minimum resources for the next phase are identified.",
+                "true_points": 2.0
+              },
+              {
+                "attribute_id": "project_structural_readiness",
+                "false_explanation": "Unclear resources limit project structure.",
+                "false_points": -1.0,
+                "rationale": "Resource definition adds structure to the next phase.",
+                "role": "secondary",
+                "true_explanation": "Resource requirements add structure to the project plan.",
+                "true_points": 1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_readiness_resources",
+            "node_id": "first_project_readiness",
+            "order": 10,
+            "review_cadence_days": 14,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "The minimum resources needed for the next phase are identified.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_sustainability",
+                "false_explanation": "The expected pace currently depends on crisis energy.",
+                "false_points": -2.0,
+                "rationale": "A non-crisis pace is direct evidence of project sustainability.",
+                "role": "primary",
+                "true_explanation": "The expected pace is sustainable without crisis energy.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_sustainability_pace",
+            "node_id": "first_project_sustainability",
+            "order": 10,
+            "review_cadence_days": 30,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "The expected pace is sustainable without relying on crisis energy.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_clarity",
+                "false_explanation": "The project does not yet have recognizable success criteria.",
+                "false_points": -1.0,
+                "rationale": "Recognizable success criteria are direct evidence of project clarity.",
+                "role": "primary",
+                "true_explanation": "The project has recognizable success criteria.",
+                "true_points": 2.0
+              },
+              {
+                "attribute_id": "project_structural_readiness",
+                "false_explanation": "Missing success criteria limit project structure.",
+                "false_points": -1.0,
+                "rationale": "Success criteria provide some structural support for planning and review.",
+                "role": "secondary",
+                "true_explanation": "Success criteria add structure to the project.",
+                "true_points": 1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_clarity_success",
+            "node_id": "first_project_clarity",
+            "order": 20,
+            "review_cadence_days": 14,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "Success is defined in a way I can recognize.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_momentum",
+                "false_explanation": "The project lacks a realistic recurring cadence.",
+                "false_points": -1.0,
+                "rationale": "A realistic cadence supports continued movement.",
+                "role": "primary",
+                "true_explanation": "The project has a realistic recurring cadence.",
+                "true_points": 1.0
+              },
+              {
+                "attribute_id": "project_structural_readiness",
+                "false_explanation": "The lack of cadence limits operational structure.",
+                "false_points": -1.0,
+                "rationale": "A recurring cadence is secondary evidence of project structure.",
+                "role": "secondary",
+                "true_explanation": "The project cadence adds operational structure.",
+                "true_points": 1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_momentum_cadence",
+            "node_id": "first_project_momentum",
+            "order": 20,
+            "review_cadence_days": 14,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "There is a realistic recurring cadence for this project.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_purpose_alignment",
+                "false_explanation": "The project does not yet have a clear current rationale for receiving time.",
+                "false_points": -1.0,
+                "rationale": "A timely rationale is primary evidence of project-purpose alignment.",
+                "role": "primary",
+                "true_explanation": "The project has a current, explainable reason for receiving time.",
+                "true_points": 2.0
+              },
+              {
+                "attribute_id": "project_clarity",
+                "false_explanation": "An unclear rationale limits current project clarity.",
+                "false_points": -1.0,
+                "rationale": "A clear rationale supports, but does not by itself establish, operational clarity.",
+                "role": "secondary",
+                "true_explanation": "The project rationale adds some clarity to current decisions.",
+                "true_points": 1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_purpose_explain",
+            "node_id": "first_project_purpose",
+            "order": 20,
+            "review_cadence_days": 30,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "I can explain why this project deserves time now.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_readiness",
+                "false_explanation": "The next action lacks clear accountable ownership.",
+                "false_points": -2.0,
+                "rationale": "Clear ownership is a project-readiness condition, not a personal-agency trait.",
+                "role": "primary",
+                "true_explanation": "The next action has clear accountable ownership.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_readiness_owner",
+            "node_id": "first_project_readiness",
+            "order": 20,
+            "review_cadence_days": 14,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "An accountable human owner is clear for the next action.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_sustainability",
+                "false_explanation": "Allocated capacity may not fit the project's expected workload.",
+                "false_points": -1.0,
+                "rationale": "Workload-capacity fit directly affects project sustainability.",
+                "role": "primary",
+                "true_explanation": "Allocated capacity currently fits the project's expected workload.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_sustainability_capacity",
+            "node_id": "first_project_sustainability",
+            "order": 20,
+            "review_cadence_days": 30,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "The workload expected from this project fits the capacity allocated to it.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_clarity",
+                "false_explanation": "Important assumptions have been named, which supports clarity.",
+                "false_points": 1.0,
+                "rationale": "Unnamed assumptions directly reduce clarity.",
+                "role": "primary",
+                "true_explanation": "Unnamed assumptions currently limit project clarity.",
+                "true_points": -2.0
+              },
+              {
+                "attribute_id": "project_risk_awareness",
+                "false_explanation": "Named assumptions make project risks easier to examine.",
+                "false_points": 1.0,
+                "rationale": "Naming assumptions is secondary evidence of risk awareness.",
+                "role": "secondary",
+                "true_explanation": "Unnamed assumptions leave project risks less visible.",
+                "true_points": -1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_clarity_assumptions",
+            "node_id": "first_project_clarity",
+            "order": 30,
+            "review_cadence_days": 14,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "Important assumptions remain unnamed.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_momentum",
+                "false_explanation": "The project lacks a clear restart path after interruption.",
+                "false_points": -1.0,
+                "rationale": "A restart path reduces the momentum cost of interruption.",
+                "role": "primary",
+                "true_explanation": "The project can restart after interruption without rediscovery.",
+                "true_points": 1.0
+              },
+              {
+                "attribute_id": "project_readiness",
+                "false_explanation": "Missing restart instructions limit continued readiness.",
+                "false_points": -1.0,
+                "rationale": "Restartability is secondary evidence that the project is prepared to continue.",
+                "role": "secondary",
+                "true_explanation": "The restart path supports continued readiness.",
+                "true_points": 1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_momentum_restart",
+            "node_id": "first_project_momentum",
+            "order": 30,
+            "review_cadence_days": 14,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "The project has a clear restart path after an interruption.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_purpose_alignment",
+                "false_explanation": "The project's current value may depend heavily on external recognition.",
+                "false_points": -1.0,
+                "rationale": "Intrinsic value is supporting evidence that project purpose is durable.",
+                "role": "primary",
+                "true_explanation": "The project's value is not dependent on external recognition.",
+                "true_points": 1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_purpose_intrinsic",
+            "node_id": "first_project_purpose",
+            "order": 30,
+            "review_cadence_days": 30,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "The project would still feel worthwhile without external recognition.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_risk_awareness",
+                "false_explanation": "The most likely near-term obstacle has not yet been acknowledged.",
+                "false_points": -2.0,
+                "rationale": "Acknowledging the most likely obstacle directly measures project-risk awareness.",
+                "role": "primary",
+                "true_explanation": "The most likely near-term obstacle is visible.",
+                "true_points": 2.0
+              },
+              {
+                "attribute_id": "project_readiness",
+                "false_explanation": "An unacknowledged obstacle limits preparation for the next phase.",
+                "false_points": -1.0,
+                "rationale": "Visible obstacles support readiness planning but do not prove readiness alone.",
+                "role": "secondary",
+                "true_explanation": "Visible obstacles support preparation for the next phase.",
+                "true_points": 1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_readiness_obstacles",
+            "node_id": "first_project_readiness",
+            "order": 30,
+            "review_cadence_days": 14,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "The most likely near-term obstacle has been acknowledged.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "project_sustainability",
+                "false_explanation": "The next phase currently borrows from maintenance or recovery.",
+                "false_points": -2.0,
+                "rationale": "A phase that does not borrow from maintenance or recovery is more sustainable.",
+                "role": "primary",
+                "true_explanation": "The next phase does not depend on neglected maintenance or recovery.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "first_project_q_sustainability_continue",
+            "node_id": "first_project_sustainability",
+            "order": 30,
+            "review_cadence_days": 30,
+            "subject_scope": "project",
+            "tags": [],
+            "temporal_class": "current_state",
+            "text": "The next phase can continue without depending on neglected maintenance or recovery.",
+            "true_answer_text": ""
+          }
+        ],
+        "root_node_id": "first_project",
+        "schema_version": "1.0",
+        "source_package_version": "0.6.0",
+        "tags": [],
+        "template_id": "template_project_health_first_project",
+        "title": "Project Health"
+      },
+      "title": "Project Health"
+    }
+  ],
+  "content_sha256": "D43EB66B017047AB8718EFBFC64CA44A4D47FD6FE993B5533B17700F28EC92CA",
+  "created_at": "2026-08-10T00:00:00Z",
+  "description": "A parameterized project-health hierarchy and question set.",
+  "limitations": [
+    "Scores depend on the configured questions, explicit points, completeness, and current answers.",
+    "Structural quality checks are not psychometric validation.",
+    "This pack provides transparent self-report structure, not diagnosis or objective truth."
+  ],
+  "minimum_package_version": "0.6.0",
+  "pack_id": "project_health",
+  "pack_version": "1.0.0",
+  "purpose": "Support transparent review of one project's purpose, clarity, readiness, momentum, sustainability, risk, and structure.",
+  "quality": {
+    "measure_count": 7,
+    "node_count": 6,
+    "primary_contribution_count": 15,
+    "question_count": 15,
+    "reverse_scored_question_count": 1,
+    "secondary_contribution_count": 8,
+    "structural_only": true,
+    "warning_count": 0
+  },
+  "schema_version": "1.0",
+  "source_package_version": "0.6.0",
+  "tags": [
+    "momentum",
+    "project",
+    "readiness"
+  ],
+  "title": "Project Health"
+}

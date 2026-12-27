@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "snapshot_id": "snapshot_v030_personal_fixture",
+  "label": "0.3.0 personal baseline",
+  "created_at": "2026-07-01T12:00:00+00:00",
+  "workspace_id": "meaning-workspace",
+  "workspace_revision": 1,
+  "responses_revision": 1,
+  "node_id": "personal_profile",
+  "node_path": [
+    "My Human Profile",
+    "Personal Profile"
+  ],
+  "scorecard": {
+    "schema_version": "1.0",
+    "workspace_id": "meaning-workspace",
+    "workspace_revision": 1,
+    "responses_revision": 1,
+    "node_id": "personal_profile",
+    "node_path": [
+      "My Human Profile",
+      "Personal Profile"
+    ],
+    "generated_at": "2026-07-01T12:00:00+00:00",
+    "summary": {
+      "question_count": 1,
+      "answered_question_count": 1,
+      "completeness": 100.0
+    },
+    "concept_groups": [],
+    "insights": [],
+    "attributes": [
+      {
+        "attribute_id": "personal_structure_capacity",
+        "concept_id": "personal_structure_capacity",
+        "title": "Personal Structure Capacity",
+        "group": "Personal Operating Capacity",
+        "attribute_class": "operating_capacity",
+        "subject_scope": "person",
+        "low_label": "less current structure",
+        "high_label": "more current structure",
+        "raw_score": -1.0,
+        "answered_minimum": -1.0,
+        "answered_maximum": 1.0,
+        "normalized_score": 0.0,
+        "centered_score": -100.0,
+        "completeness": 100.0,
+        "answered_count": 1,
+        "question_count": 1,
+        "primary_evidence_count": 1,
+        "secondary_evidence_count": 0,
+        "interpretation": "Historical self-reported planning signal.",
+        "source_breakdown": [
+          {
+            "node_id": "personal_profile",
+            "node_title": "Personal Profile",
+            "raw_score": -1.0,
+            "answered_minimum": -1.0,
+            "answered_maximum": 1.0,
+            "normalized_score": 0.0,
+            "completeness": 100.0,
+            "answered_count": 1,
+            "question_count": 1,
+            "evidence_count": 1
+          }
+        ],
+        "supporting_evidence": [],
+        "limiting_evidence": [
+          {
+            "question_id": "personal_plan",
+            "question_text": "I naturally make plans and break goals into smaller pieces.",
+            "node_id": "personal_profile",
+            "node_title": "Personal Profile",
+            "answer": "false",
+            "contribution": -1.0,
+            "minimum": -1.0,
+            "maximum": 1.0,
+            "impact": -1.0,
+            "role": "primary",
+            "rationale": "Planning is one transparent input to current structure capacity.",
+            "answer_explanation": "This answer currently contributes a lower planning signal.",
+            "subject_scope": "person",
+            "temporal_class": "current_habit"
+          }
+        ],
+        "unanswered_evidence": [],
+        "evidence": [
+          {
+            "question_id": "personal_plan",
+            "question_text": "I naturally make plans and break goals into smaller pieces.",
+            "node_id": "personal_profile",
+            "node_title": "Personal Profile",
+            "answer": "false",
+            "contribution": -1.0,
+            "minimum": -1.0,
+            "maximum": 1.0,
+            "impact": -1.0,
+            "role": "primary",
+            "rationale": "Planning is one transparent input to current structure capacity.",
+            "answer_explanation": "This answer currently contributes a lower planning signal.",
+            "subject_scope": "person",
+            "temporal_class": "current_habit"
+          }
+        ]
+      }
+    ],
+    "graph_series": [
+      {
+        "id": "personal_structure_capacity",
+        "concept_id": "personal_structure_capacity",
+        "label": "Personal Structure Capacity",
+        "group": "Personal Operating Capacity",
+        "attribute_class": "operating_capacity",
+        "subject_scope": "person",
+        "score": 0.0,
+        "centered": -100.0,
+        "completeness": 100.0
+      }
+    ],
+    "notice": "Scores are transparent self-reported decision support, not objective facts."
+  }
+}

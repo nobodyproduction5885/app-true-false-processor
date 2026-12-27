@@ -1,0 +1,9 @@
+[
+  {
+    "outcome_id": "evidence_gap",
+    "decision": "deferred",
+    "reviewer_id": "authorized-reviewer-role",
+    "reviewed_at": "2026-07-22T15:00:00Z",
+    "reason": "Additional evidence must be collected before a human readiness determination."
+  }
+]

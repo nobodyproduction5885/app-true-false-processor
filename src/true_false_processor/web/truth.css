@@ -1,0 +1,162 @@
+.truth-ledger {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.truth-heading,
+.truth-section-heading,
+.truth-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+
+.truth-heading h2,
+.truth-card h3 { margin: 0; }
+
+.truth-boundary,
+.truth-status {
+  max-width: 78rem;
+  line-height: 1.55;
+}
+
+.truth-boundary {
+  border-left: 4px solid var(--accent);
+  padding: .75rem 1rem;
+  background: var(--accent-soft);
+}
+
+.truth-status[data-state="error"] { color: var(--false); }
+.truth-status[data-state="ok"] { color: var(--true); }
+
+.truth-grid {
+  display: grid;
+  grid-template-columns: minmax(15rem, .8fr) minmax(22rem, 1.5fr) minmax(17rem, .8fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.truth-lower-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.truth-card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--panel);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.truth-form {
+  display: grid;
+  gap: .75rem;
+  margin: 1rem 0;
+}
+
+.truth-form label,
+.truth-form fieldset {
+  min-width: 0;
+  display: grid;
+  gap: .35rem;
+}
+
+.truth-form fieldset {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+}
+
+.truth-form fieldset legend { grid-column: 1 / -1; }
+.truth-form fieldset label { display: flex; align-items: center; gap: .35rem; }
+.truth-form textarea { min-height: 5rem; resize: vertical; }
+.truth-confirm { grid-template-columns: auto 1fr !important; align-items: start; }
+
+.truth-scope-tree,
+.truth-history {
+  margin: .75rem 0;
+  padding-left: 1.25rem;
+}
+
+.truth-scope-tree li,
+.truth-history li {
+  margin: .45rem 0;
+}
+
+.truth-preview,
+.truth-resolved,
+#truth-proposals {
+  display: grid;
+  gap: .65rem;
+  margin: .75rem 0;
+}
+
+.truth-impact,
+.truth-block,
+.truth-proposal {
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  padding: .75rem;
+}
+
+.truth-block[data-control="owner_only"] { border-left: 4px solid var(--accent); }
+.truth-block p { margin: .25rem 0; }
+.truth-proposal { min-width: 0; }
+.truth-proposal pre { white-space: pre-wrap; }
+.truth-proposal-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.truth-review-change { border-top: 1px solid var(--border); margin-top: .75rem; }
+.truth-review-change h4 { margin: .75rem 0; overflow-wrap: anywhere; }
+.truth-review-change dl { margin: 0; }
+.truth-review-change dt { font-weight: 700; margin-top: .75rem; }
+.truth-review-change dd { margin: .35rem 0 .5rem .75rem; }
+.truth-review-change dd p,
+.truth-review-change dd ul { margin: .25rem 0; }
+.truth-review-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.truth-plan-row, .truth-plan-change { border-top: 1px solid var(--border); padding: .75rem 0; min-width: 0; overflow-wrap: anywhere; }
+.truth-plan-row { display: grid; gap: .5rem; }
+.truth-plan-select { display: flex !important; align-items: start; gap: .5rem; }
+.truth-plan-select input { width: auto; flex: 0 0 auto; }
+#truth-plan-review-panel { margin-top: 1rem; }
+#truth-plan-review { max-height: 65vh; overflow-y: auto; margin-bottom: 1rem; padding: .5rem; }
+#truth-preview-technical { overflow-wrap: anywhere; white-space: pre-wrap; }
+.truth-format-output,
+.truth-card,
+.truth-card button { overflow-wrap: anywhere; }
+.truth-format-output { max-width: 100%; overflow-x: auto; white-space: pre-wrap; }
+
+#truth-owner-dialog {
+  width: min(36rem, calc(100vw - 2rem));
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+#truth-owner-dialog::backdrop { background: rgb(9 17 31 / 72%); }
+#truth-owner-phrase { user-select: all; }
+#truth-owner-review { max-height: min(50vh, 28rem); overflow-y: auto; overflow-wrap: anywhere; padding: .5rem; }
+.truth-actions .danger { color: var(--false); border-color: var(--false); }
+
+@media (max-width: 1050px) {
+  .truth-grid { grid-template-columns: 1fr 1fr; }
+  .truth-author { grid-column: 1 / -1; order: -1; }
+}
+
+@media (max-width: 700px) {
+  .truth-ledger { padding: .75rem; }
+  .truth-grid,
+  .truth-lower-grid { grid-template-columns: 1fr; }
+  .truth-author { grid-column: auto; }
+  .truth-form fieldset { grid-template-columns: 1fr; }
+  .truth-actions { width: 100%; }
+  .truth-actions button { flex: 1; }
+}

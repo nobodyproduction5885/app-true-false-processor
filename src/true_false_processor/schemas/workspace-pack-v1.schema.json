@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nobodyworld.dev/schemas/true-false-processor/workspace-pack-v1.schema.json",
+  "title": "True/False Processor Assessment Pack v1.0",
+  "description": "A versioned definition-only collection of transparent workspace components. Packs contain no answers, events, sessions, snapshots, scorecards, backups, credentials, or local paths.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "pack_id",
+    "pack_version",
+    "title",
+    "description",
+    "purpose",
+    "limitations",
+    "author",
+    "tags",
+    "minimum_package_version",
+    "source_package_version",
+    "created_at",
+    "components",
+    "quality",
+    "content_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "pack_id": {"$ref": "#/$defs/id"},
+    "pack_version": {"$ref": "#/$defs/version"},
+    "title": {"$ref": "#/$defs/title"},
+    "description": {"type": "string", "maxLength": 2000},
+    "purpose": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": {"type": "string", "minLength": 1, "maxLength": 500},
+      "uniqueItems": true
+    },
+    "author": {"type": "string", "maxLength": 200},
+    "tags": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {"type": "string", "minLength": 1, "maxLength": 80},
+      "uniqueItems": true
+    },
+    "minimum_package_version": {"$ref": "#/$defs/version"},
+    "source_package_version": {"$ref": "#/$defs/version"},
+    "created_at": {"type": "string", "format": "date-time"},
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {"$ref": "#/$defs/component"}
+    },
+    "quality": {"$ref": "#/$defs/quality"},
+    "content_sha256": {"type": "string", "pattern": "^[A-F0-9]{64}$"}
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:[-+][0-9A-Za-z.-]+)?$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "component_id",
+        "title",
+        "target_role",
+        "root_order",
+        "parameterized",
+        "template"
+      ],
+      "properties": {
+        "component_id": {"$ref": "#/$defs/id"},
+        "title": {"$ref": "#/$defs/title"},
+        "target_role": {"enum": ["human", "projects", "selected"]},
+        "root_order": {"type": "integer"},
+        "parameterized": {"type": "boolean"},
+        "template": {"type": "object"}
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "structural_only",
+        "node_count",
+        "measure_count",
+        "question_count",
+        "primary_contribution_count",
+        "secondary_contribution_count",
+        "reverse_scored_question_count",
+        "warning_count"
+      ],
+      "properties": {
+        "structural_only": {"const": true},
+        "node_count": {"type": "integer", "minimum": 0},
+        "measure_count": {"type": "integer", "minimum": 0},
+        "question_count": {"type": "integer", "minimum": 0},
+        "primary_contribution_count": {"type": "integer", "minimum": 0},
+        "secondary_contribution_count": {"type": "integer", "minimum": 0},
+        "reverse_scored_question_count": {"type": "integer", "minimum": 0},
+        "warning_count": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

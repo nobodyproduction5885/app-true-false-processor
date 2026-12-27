@@ -1,0 +1,69 @@
+.pack-library {
+  margin: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: 0.8rem;
+  background: var(--panel, #fff);
+}
+
+.pack-heading,
+.pack-actions {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.pack-disclaimer {
+  border-left: 0.25rem solid #b45309;
+  padding-left: 0.7rem;
+}
+
+.pack-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pack-card {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+  padding: 0.9rem;
+  border: 1px solid var(--border, #cbd5e1);
+  border-radius: 0.65rem;
+}
+
+.pack-catalog,
+.pack-builder-nodes {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.pack-catalog-item,
+.pack-node-option {
+  display: grid;
+  gap: 0.2rem;
+  text-align: left;
+}
+
+.pack-preview,
+.pack-status,
+.pack-quality-summary,
+.pack-feedback {
+  min-height: 2rem;
+  padding: 0.6rem;
+  border-radius: 0.45rem;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+}
+
+.pack-feedback[data-state="error"] {
+  color: #b91c1c;
+}
+
+@media (max-width: 900px) {
+  .pack-grid {
+    grid-template-columns: 1fr;
+  }
+}

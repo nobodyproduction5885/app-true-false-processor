@@ -1,0 +1,179 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://nobodyworld.dev/schemas/true-false-processor/workspace-follow-through-v1.schema.json",
+    "title": "True/False Processor Workspace Follow-Through v1.0",
+    "description": "Human-authored evidence-linked follow-through records and append-only lifecycle events. Records remain separate from score calculation and do not establish causation.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "schema_version",
+        "workspace_id",
+        "workspace_revision",
+        "revision",
+        "updated_at",
+        "records",
+        "events",
+        "event_history_start_revision"
+    ],
+    "properties": {
+        "schema_version": {"const": "1.0"},
+        "workspace_id": {"$ref": "#/$defs/id"},
+        "workspace_revision": {"type": "integer", "minimum": 1},
+        "revision": {"type": "integer", "minimum": 1},
+        "updated_at": {"type": "string", "format": "date-time"},
+        "records": {"type": "array", "items": {"$ref": "#/$defs/record"}},
+        "events": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+        "event_history_start_revision": {
+            "oneOf": [{"type": "integer", "minimum": 1}, {"type": "null"}]
+        }
+    },
+    "$defs": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"},
+        "non_empty_string": {"type": "string", "minLength": 1, "maxLength": 4096},
+        "optional_id": {"oneOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]},
+        "external_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{0,127}$"},
+        "optional_external_id": {"oneOf": [{"$ref": "#/$defs/external_id"}, {"type": "null"}]},
+        "insight_reference": {
+            "type": "string",
+            "maxLength": 256,
+            "pattern": "^insight:[a-z0-9_]+:(?:[a-z0-9][a-z0-9_-]{0,63}|none):(?:[a-z0-9][a-z0-9_-]{0,127}(?:,[a-z0-9][a-z0-9_-]{0,127})*|none)$"
+        },
+        "optional_insight_reference": {
+            "oneOf": [{"$ref": "#/$defs/insight_reference"}, {"type": "null"}]
+        },
+        "id_array": {
+            "type": "array",
+            "items": {"$ref": "#/$defs/id"},
+            "uniqueItems": true,
+            "maxItems": 256
+        },
+        "record": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "id",
+                "record_type",
+                "node_id",
+                "title",
+                "description",
+                "status",
+                "created_at",
+                "updated_at",
+                "target_date",
+                "linked_attribute_ids",
+                "linked_question_ids",
+                "linked_insight_id",
+                "linked_review_session_ids",
+                "baseline_snapshot_id",
+                "follow_up_snapshot_id",
+                "rationale",
+                "resolution_note",
+                "tags"
+            ],
+            "properties": {
+                "id": {"$ref": "#/$defs/id"},
+                "record_type": {"enum": ["goal", "action", "experiment", "observation"]},
+                "node_id": {"$ref": "#/$defs/id"},
+                "title": {"$ref": "#/$defs/non_empty_string"},
+                "description": {"type": "string", "maxLength": 32768},
+                "status": {"enum": ["planned", "active", "completed", "abandoned"]},
+                "created_at": {"type": "string", "format": "date-time"},
+                "updated_at": {"type": "string", "format": "date-time"},
+                "target_date": {"oneOf": [{"type": "string", "format": "date"}, {"type": "null"}]},
+                "linked_attribute_ids": {"$ref": "#/$defs/id_array"},
+                "linked_question_ids": {"$ref": "#/$defs/id_array"},
+                "linked_insight_id": {"$ref": "#/$defs/optional_insight_reference"},
+                "linked_review_session_ids": {
+                    "type": "array",
+                    "items": {"$ref": "#/$defs/external_id"},
+                    "uniqueItems": true,
+                    "maxItems": 256
+                },
+                "baseline_snapshot_id": {"$ref": "#/$defs/optional_external_id"},
+                "follow_up_snapshot_id": {"$ref": "#/$defs/optional_external_id"},
+                "rationale": {"type": "string", "maxLength": 32768},
+                "resolution_note": {"type": "string", "maxLength": 32768},
+                "tags": {
+                    "type": "array",
+                    "items": {"type": "string", "minLength": 1, "maxLength": 128},
+                    "uniqueItems": true,
+                    "maxItems": 64
+                }
+            }
+        },
+        "event": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "id",
+                "record_id",
+                "kind",
+                "occurred_at",
+                "follow_through_revision",
+                "origin",
+                "note",
+                "previous_status",
+                "current_status",
+                "snapshot_id",
+                "changed_fields"
+            ],
+            "properties": {
+                "id": {"$ref": "#/$defs/id"},
+                "record_id": {"$ref": "#/$defs/id"},
+                "kind": {
+                    "enum": [
+                        "created",
+                        "activated",
+                        "updated",
+                        "completed",
+                        "abandoned",
+                        "observation_added",
+                        "snapshot_linked"
+                    ]
+                },
+                "occurred_at": {"type": "string", "format": "date-time"},
+                "follow_through_revision": {"type": "integer", "minimum": 2},
+                "origin": {"enum": ["browser", "cli", "api"]},
+                "note": {"type": "string", "maxLength": 32768},
+                "previous_status": {
+                    "oneOf": [
+                        {"enum": ["planned", "active", "completed", "abandoned"]},
+                        {"type": "null"}
+                    ]
+                },
+                "current_status": {
+                    "oneOf": [
+                        {"enum": ["planned", "active", "completed", "abandoned"]},
+                        {"type": "null"}
+                    ]
+                },
+                "snapshot_id": {"$ref": "#/$defs/optional_external_id"},
+                "changed_fields": {
+                    "type": "array",
+                    "items": {
+                        "enum": [
+                            "title",
+                            "description",
+                            "target_date",
+                            "linked_attribute_ids",
+                            "linked_question_ids",
+                            "linked_insight_id",
+                            "linked_review_session_ids",
+                            "baseline_snapshot_id",
+                            "follow_up_snapshot_id",
+                            "rationale",
+                            "resolution_note",
+                            "tags"
+                        ]
+                    },
+                    "uniqueItems": true
+                },
+                "snapshot_scope_node_ids": {
+                    "type": "array",
+                    "items": {"$ref": "#/$defs/id"},
+                    "uniqueItems": true
+                }
+            }
+        }
+    }
+}

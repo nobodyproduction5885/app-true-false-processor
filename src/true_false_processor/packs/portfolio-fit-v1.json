@@ -1,0 +1,183 @@
+{
+  "author": "Nobodyworld",
+  "components": [
+    {
+      "component_id": "portfolio_fit",
+      "parameterized": false,
+      "root_order": 5,
+      "target_role": "projects",
+      "template": {
+        "attributes": [
+          {
+            "archived": false,
+            "attribute_class": "portfolio_fit",
+            "concept_id": "alignment",
+            "description": "How well the active project portfolio fits alongside other important commitments.",
+            "group": "Portfolio fit",
+            "high_label": "active projects fit alongside other important commitments",
+            "id": "portfolio_commitment_fit",
+            "low_label": "active projects conflict with other important commitments",
+            "order": 140,
+            "subject_scope": "portfolio",
+            "title": "Portfolio Commitment Fit"
+          },
+          {
+            "archived": false,
+            "attribute_class": "portfolio_fit",
+            "concept_id": "sustainability",
+            "description": "How well the total active project load fits currently available capacity.",
+            "group": "Portfolio fit",
+            "high_label": "active project demand fits available capacity",
+            "id": "portfolio_capacity_fit",
+            "low_label": "active project demand exceeds available capacity",
+            "order": 150,
+            "subject_scope": "portfolio",
+            "title": "Portfolio Capacity Fit"
+          },
+          {
+            "archived": false,
+            "attribute_class": "portfolio_fit",
+            "concept_id": "attention",
+            "description": "Whether active priorities allow meaningful concentration rather than fragmentation.",
+            "group": "Portfolio fit",
+            "high_label": "attention is concentrated across a manageable set of priorities",
+            "id": "portfolio_attention_balance",
+            "low_label": "attention is fragmented across too many priorities",
+            "order": 160,
+            "subject_scope": "portfolio",
+            "title": "Portfolio Attention Balance"
+          }
+        ],
+        "author": "",
+        "content_sha256": "DFA649B007F4B03CDFF11B7CDFD66A9E6D6FDF8F043E00E1ECC4C2B0C4A60ED1",
+        "created_at": "2026-08-10T00:00:00Z",
+        "description": "Fit between active projects and available commitments.",
+        "nodes": [
+          {
+            "archived": false,
+            "description": "Fit between the active project portfolio and available commitments.",
+            "id": "portfolio_review",
+            "kind": "category",
+            "order": 5,
+            "parent_id": null,
+            "title": "Portfolio Review"
+          }
+        ],
+        "questions": [
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "portfolio_commitment_fit",
+                "false_explanation": "The active project portfolio currently conflicts with other commitments.",
+                "false_points": -2.0,
+                "rationale": "This directly measures fit between the project portfolio and other commitments.",
+                "role": "primary",
+                "true_explanation": "The active project portfolio currently fits alongside other commitments.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "portfolio_commitments_fit",
+            "node_id": "portfolio_review",
+            "order": 10,
+            "review_cadence_days": 30,
+            "subject_scope": "portfolio",
+            "tags": [],
+            "temporal_class": "periodic_review",
+            "text": "My active projects fit alongside my other important commitments.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "portfolio_capacity_fit",
+                "false_explanation": "The active project load currently appears to exceed realistic capacity.",
+                "false_points": -2.0,
+                "rationale": "This directly measures total project demand against current capacity.",
+                "role": "primary",
+                "true_explanation": "Current capacity appears to fit the active project load.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "portfolio_capacity_fit",
+            "node_id": "portfolio_review",
+            "order": 20,
+            "review_cadence_days": 14,
+            "subject_scope": "portfolio",
+            "tags": [],
+            "temporal_class": "periodic_review",
+            "text": "I have enough realistic capacity for the active project load.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "portfolio_attention_balance",
+                "false_explanation": "Attention is currently fragmented across too many active priorities.",
+                "false_points": -2.0,
+                "rationale": "This directly measures concentration versus portfolio fragmentation.",
+                "role": "primary",
+                "true_explanation": "Attention is currently concentrated across a manageable set of priorities.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "portfolio_attention_balance",
+            "node_id": "portfolio_review",
+            "order": 30,
+            "review_cadence_days": 14,
+            "subject_scope": "portfolio",
+            "tags": [],
+            "temporal_class": "periodic_review",
+            "text": "My attention is concentrated across a manageable number of active priorities.",
+            "true_answer_text": ""
+          }
+        ],
+        "root_node_id": "portfolio_review",
+        "schema_version": "1.0",
+        "source_package_version": "0.6.0",
+        "tags": [],
+        "template_id": "template_portfolio_fit_portfolio_review",
+        "title": "Portfolio Fit"
+      },
+      "title": "Portfolio Fit"
+    }
+  ],
+  "content_sha256": "066E356154403902A440DDB83A57EA182ED3217CCBDD1253DFE14CC338F07110",
+  "created_at": "2026-08-10T00:00:00Z",
+  "description": "Portfolio commitment, capacity, and attention-fit measures.",
+  "limitations": [
+    "Scores depend on the configured questions, explicit points, completeness, and current answers.",
+    "Structural quality checks are not psychometric validation.",
+    "This pack provides transparent self-report structure, not diagnosis or objective truth."
+  ],
+  "minimum_package_version": "0.6.0",
+  "pack_id": "portfolio_fit",
+  "pack_version": "1.0.0",
+  "purpose": "Support low-stakes review of the current active-project portfolio.",
+  "quality": {
+    "measure_count": 3,
+    "node_count": 1,
+    "primary_contribution_count": 3,
+    "question_count": 3,
+    "reverse_scored_question_count": 0,
+    "secondary_contribution_count": 0,
+    "structural_only": true,
+    "warning_count": 0
+  },
+  "schema_version": "1.0",
+  "source_package_version": "0.6.0",
+  "tags": [
+    "capacity",
+    "commitments",
+    "portfolio"
+  ],
+  "title": "Portfolio Fit"
+}

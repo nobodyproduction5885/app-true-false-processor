@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "workspace_id": "meaning-workspace",
+  "workspace_revision": 1,
+  "revision": 1,
+  "updated_at": "2026-07-01T12:00:00+00:00",
+  "values": {
+    "personal_explore": "true"
+  }
+}

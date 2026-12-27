@@ -1,0 +1,106 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "true-false-processor"
+version = "0.9.0"
+description = "Local-first visual True/False workspace studio with explicit scoring, review, longitudinal follow-through, assessment packs, and deterministic rules"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+
+
+keywords = [
+  "assessment-pack",
+  "authoring-studio",
+  "decision-support",
+  "evidence-linked",
+  "explainable-scoring",
+  "follow-through",
+  "local-first",
+  "longitudinal",
+  "portable-backup",
+  "questionnaire",
+  "review-cycles",
+  "rules-engine",
+  "scorecard",
+  "self-assessment",
+  "visual-authoring",
+  "workspace",
+  "workspace-template",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: End Users/Desktop",
+  "Intended Audience :: Developers",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Operating System :: MacOS",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Office/Business",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = [
+  "jsonschema>=4.23,<5",
+  "PyYAML>=6.0.2,<7",
+  "rfc3339-validator>=0.1.4,<1",
+]
+
+[project.optional-dependencies]
+acceptance = [
+  "selenium>=4.46,<5",
+]
+dev = [
+  "build>=1.2.2,<2",
+  "mypy>=1.14,<3",
+  "pytest>=8.3,<10",
+  "ruff>=0.9,<1",
+  "selenium>=4.46,<5",
+  "types-jsonschema>=4.23,<5",
+  "types-PyYAML>=6.0.12,<7",
+]
+
+[project.scripts]
+true-false-processor = "true_false_processor.cli:main"
+
+[project.urls]
+
+
+
+
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["true_false_processor*"]
+
+[tool.setuptools.package-data]
+"true_false_processor" = ["py.typed"]
+"true_false_processor.schemas" = ["*.json"]
+"true_false_processor.packs" = ["*.json"]
+"true_false_processor.web" = ["*.html", "*.js", "*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+packages = ["true_false_processor"]
