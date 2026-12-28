@@ -6,6 +6,10 @@ Record structured statements, supporting evidence and follow-up decisions.
 
 [Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
+## Availability
+
+The 0.9.0 alpha includes the Python evaluation code. The web workspace is incomplete because its HTML entry point is absent. [Release checks](docs/RELEASE_PROCESS.md) remain open.
+
 ## Try a small example
 
 Start with [`examples/human-review-decisions.json`](examples/human-review-decisions.json).

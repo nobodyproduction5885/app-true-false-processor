@@ -25,7 +25,7 @@ def test_project_metadata_declares_release_candidate_identity() -> None:
     assert project["authors"] == [{"name": "Nobodyworld"}]
     assert project["maintainers"] == [{"name": "Nobodyworld"}]
     assert project["urls"]["Repository"] == (
-        "https://github.com/example/app-true-false-processor"
+        "https://github.com/nobodyproduction5885/app-true-false-processor"
     )
     assert "Development Status :: 3 - Alpha" in project["classifiers"]
     assert "Intended Audience :: End Users/Desktop" in project["classifiers"]
@@ -215,7 +215,7 @@ Version: {VERSION}
 Requires-Python: >=3.11
 License-Expression: MIT
 License-File: LICENSE
-Project-URL: Repository, https://github.com/example/app-true-false-processor
+Project-URL: Repository, https://github.com/nobodyproduction5885/app-true-false-processor
 Classifier: Development Status :: 3 - Alpha
 Classifier: Typing :: Typed
 Requires-Dist: jsonschema<5,>=4.23
@@ -292,11 +292,11 @@ def test_release_candidate_verifier_reports_no_publication_authority(tmp_path: P
 
     report = namespace["verify_release_candidate"](ROOT, dist_dir, VERSION)
 
-    assert report["status"] == "release-candidate-verified"
+    assert report["status"] == "archive-layout-checked"
     assert report["package_version_decision_required"] is False
     assert report["selected_package_version"] == VERSION
-    assert report["publication_decision_required"] is False
-    assert report["selected_publication_disposition"] == "remain_private"
+    assert report["publication_decision_required"] is True
+    assert report["selected_publication_disposition"] == "pending"
     assert report["publication_authorized"] is False
     assert report["wheel"] == {
         "filename": wheel.name,
