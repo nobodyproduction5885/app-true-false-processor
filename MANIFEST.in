@@ -57,3 +57,7 @@ include scripts/check-public-source.py
 include tests/conftest.py
 
 include scripts/verify_release_candidate.py
+include PROJECT_RULESET.md
+include TASKLIST.md
+include docs/PACKAGE_REVIEW.md
+include docs/V0.9-PUBLICATION-DECISION.md

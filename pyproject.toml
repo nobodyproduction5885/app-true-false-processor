@@ -3,6 +3,8 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
+authors = [{name = "Nobodyworld"}]
+maintainers = [{name = "Nobodyworld"}]
 name = "true-false-processor"
 version = "0.9.0"
 description = "Local-first visual True/False workspace studio with explicit scoring, review, longitudinal follow-through, assessment packs, and deterministic rules"

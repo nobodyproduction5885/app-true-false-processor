@@ -17,3 +17,5 @@
 - [Review cycles](REVIEW_CYCLES.md)
 - [Recording context](BOOLEAN_CONTEXT_LEDGER.md)
 - [Visual workspace](VISUAL_WORKSPACE_STUDIO.md)
+
+The guides cover the current 0.9.0 alpha. For the earlier 0.7.0 baseline and publication requirements, see the [release process](RELEASE_PROCESS.md).

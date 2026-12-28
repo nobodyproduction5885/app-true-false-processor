@@ -6,6 +6,8 @@ The 0.9.0 source identifies an alpha candidate. Build a fresh source archive and
 
 ## Local checks
 
-GitHub Actions remain disabled for this project. Run `python -m pytest`, `python -m build` and `python scripts/verify_release_candidate.py --expected-version 0.9.0` locally. Inspect all thirteen supported schema kinds, including all eight workspace kinds plus `truth-ledger` and `truth-projection`. Keep the separate `workspace accept` exercise blocked while the packaged HTML entry point is missing.
+GitHub Actions remain disabled for this project. Run `python -m pytest`, `python -m build` and `python scripts/verify_release_candidate.py --expected-version 0.9.0` locally. Inspect all thirteen supported schema kinds, including all eight workspace kinds plus `truth-ledger` and `truth-projection`. Run `workspace accept` separately on an isolated browser profile before claiming complete rendered acceptance.
 
 The archive check inspects paths and selected metadata without extracting members. A successful check still leaves the publication decision pending. A new decision is required before releasing a package.
+
+Keep 0.7.0 as the historical unpublished baseline. Verify the current candidate independently before making a publication decision.

@@ -17,3 +17,6 @@ Use an isolated copy for evaluation. Inspect installation scripts and dependenci
 ## Service boundary
 
 No public package release is currently supported. The `--allow-network` flag does not add authentication. Keep the service on loopback. Treat `snapshots/*.json` and exported results as sensitive.
+
+
+The public `0.9.0` alpha is for local evaluation. The previous `0.7.0` baseline is outside the scope of this source review. Keep the ledger and any owner confirmation text private.

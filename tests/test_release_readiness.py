@@ -72,8 +72,8 @@ def test_active_candidate_docs_cover_scoped_meaning_and_local_history() -> None:
     assert "--expected-version 0.7.0" not in contributing
     assert "concept families" in contributing
     assert "concise rationale" in contributing
-    assert "merged, unpublished `0.9.0` alpha" in security
-    assert "merged unpublished `0.7.0` baseline" in security
+    assert "public `0.9.0` alpha" in security
+    assert "previous `0.7.0` baseline" in security
     assert "snapshots/*.json" in security
     assert "10 hierarchy nodes" in workspace
     assert "16 scoped" in workspace
@@ -106,7 +106,7 @@ def test_release_policy_requires_separate_owner_authorization() -> None:
     assert VERSION in release_process
     assert "0.2.0" in changelog
     assert "superseded" in changelog.lower()
-    assert "private, unpublished alpha" in readme
+    assert "public 0.9.0 alpha" in readme
     assert VERSION in readme
     assert "concept family" in spec.casefold()
     assert "workspace accept" in acceptance
@@ -158,7 +158,7 @@ def test_manifest_and_package_data_cover_workspace_resources() -> None:
         "include CONTRIBUTING.md",
         "include TASKLIST.md",
         "include docs/AUTHORING.md",
-        "include docs/AUDIT-2026-07-18.md",
+        "include docs/PACKAGE_REVIEW.md",
         "include docs/DIAGNOSTICS.md",
         "include docs/MEANING_ARCHITECTURE.md",
         "include docs/ORGANIZATION_ALIGNMENT.md",
@@ -349,7 +349,7 @@ def test_release_verifier_contract_names_are_independent_literals() -> None:
         "/src/true_false_processor/schemas/workspace-snapshot-v1.schema.json",
         "/src/true_false_processor/schemas/workspace-follow-through-v1.schema.json",
         "/TASKLIST.md",
-        "/docs/AUDIT-2026-07-18.md",
+        "/docs/PACKAGE_REVIEW.md",
         "/tests/fixtures/workspace-v020.json",
         "/tests/fixtures/responses-v030.json",
         "/tests/fixtures/snapshot-v030.json",
@@ -364,8 +364,8 @@ def test_publication_decision_contract_is_current_and_non_authorizing() -> None:
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     expected = {
         "selected_package_version": VERSION,
-        "publication_decision_required": "false",
-        "selected_publication_disposition": "remain_private",
+        "publication_decision_required": "true",
+        "selected_publication_disposition": "pending",
         "publication_authorized": "false",
     }
 
@@ -377,8 +377,8 @@ def test_publication_decision_contract_is_current_and_non_authorizing() -> None:
                 if line.startswith(f"{key}: ")
             ]
             assert recorded and set(recorded) == {value}
-    assert "Merged, unpublished private alpha" in changelog
-    assert "RECOMMEND_REMAIN_PRIVATE" in publication
+    assert "Unreleased · 0.9.0 alpha" in changelog
+    assert "An explicit release decision is still required" in publication
     assert "Decision scope" in publication
     for forbidden_claim in (
         "tag created",

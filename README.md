@@ -8,7 +8,23 @@ Record structured statements, supporting evidence and follow-up decisions.
 
 ## Availability
 
-The 0.9.0 alpha includes the Python evaluation code. The web workspace is incomplete because its HTML entry point is absent. [Release checks](docs/RELEASE_PROCESS.md) remain open.
+This public 0.9.0 alpha includes a local web workspace and the Python evaluation engine. The [release process](docs/RELEASE_PROCESS.md) requires a separate decision before package publication.
+
+Version `0.7.0` was a private, unpublished alpha. This source edition is public. No package publication has been approved.
+
+## Open the workspace
+
+In a new Python 3.11 or later virtual environment, install this checkout and initialize a separate folder with sample data. Choose an unused directory outside the checkout.
+
+```sh
+python -m pip install .
+true-false-processor workspace init ../sample-review --title "Sample review"
+true-false-processor workspace serve ../sample-review --no-browser
+```
+
+Open [the local workspace](http://127.0.0.1:8765/) on the same computer. Record a response, choose Previous and reload to confirm that it was saved. Stop the server with Ctrl+C.
+
+Templates never contain saved responses or review history. Backups contain personal records when the workspace does. Keep both the workspace and its backups private.
 
 ## Try a small example
 
@@ -27,7 +43,8 @@ Use fictional inputs in a separate workspace. Keep credentials, personal data, e
 Use a dedicated Python environment that meets the [project requirements](pyproject.toml). Install the Python `build` frontend in that environment before building a wheel. Start in a clean checkout at the repository root.
 
 ```sh
-python -m build --wheel
+python -m build
+python scripts/verify_release_candidate.py --expected-version 0.9.0
 ```
 
 These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
