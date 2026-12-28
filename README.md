@@ -40,6 +40,8 @@ Use fictional inputs in a separate workspace. Keep credentials, personal data, e
 
 ## Check the source
 
+GitHub Actions checks public documentation and runs release-readiness and privacy tests. The [release guide](docs/RELEASE_PROCESS.md) describes the separate local package and browser checks.
+
 Use a dedicated Python environment that meets the [project requirements](pyproject.toml). Install the Python `build` frontend in that environment before building a wheel. Start in a clean checkout at the repository root.
 
 ```sh
