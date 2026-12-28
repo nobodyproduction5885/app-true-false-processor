@@ -115,8 +115,20 @@ def test_release_policy_requires_separate_owner_authorization() -> None:
     assert "immutable snapshots" in meaning.casefold()
 
 
-def test_hosted_workflows_are_absent_and_release_checks_remain_local() -> None:
-    assert not (ROOT / ".github" / "workflows").exists()
+def test_only_reviewed_source_checks_run_on_github() -> None:
+    workflows = ROOT / ".github" / "workflows"
+    approved = workflows / "public-source.yml"
+    assert not workflows.is_symlink()
+    assert list(workflows.iterdir()) == [approved]
+    assert approved.is_file() and not approved.is_symlink()
+    data = approved.read_bytes().replace(b"\r\n", b"\n")
+    expected = "0c2730f43a88f0762b7445cfdb06434f794791ab4fd5285907923f0d4eac5a7e"
+    assert hashlib.sha256(data).hexdigest() == expected
+    assert b"contents: read" in data and b"persist-credentials: false" in data
+    assert b"pull_request_target" not in data and b"secrets." not in data
+
+
+def test_release_checks_remain_local() -> None:
     manifest = (ROOT / "MANIFEST.in").read_text(encoding="utf-8")
     verifier = (ROOT / "scripts" / "verify_release_candidate.py").read_text(encoding="utf-8")
     process = (ROOT / "docs" / "RELEASE_PROCESS.md").read_text(encoding="utf-8")
@@ -131,7 +143,8 @@ def test_hosted_workflows_are_absent_and_release_checks_remain_local() -> None:
     ):
         assert command in process
     assert "publication_authorized" in verifier
-    assert "GitHub Actions remain disabled" in process
+    assert "GitHub Actions runs read-only source and contract checks" in process
+    assert "Release checks run locally" in process
 
 
 def test_release_validation_outputs_are_ignored_but_schema_resources_are_visible() -> None:
@@ -456,13 +469,14 @@ def test_release_verifier_rejects_prohibited_wheel_members(
 @pytest.mark.parametrize(
     "member",
     (
+        ".github/workflows/public-source.yml",
         ".github/workflows/ci.yml",
         ".github/workflows/release.yml",
         ".github/dependabot.yml",
         ".github/dependabot.yaml",
     ),
 )
-def test_release_verifier_rejects_disabled_git_automation_in_sdist(
+def test_release_verifier_rejects_git_automation_in_sdist(
     tmp_path: Path,
     member: str,
 ) -> None:
@@ -481,7 +495,7 @@ def test_release_verifier_rejects_disabled_git_automation_in_sdist(
 
     with pytest.raises(
         namespace["ReleaseVerificationError"],
-        match="disabled GitHub automation configuration",
+        match="GitHub automation configuration in package",
     ):
         namespace["verify_release_candidate"](ROOT, dist_dir, VERSION)
 

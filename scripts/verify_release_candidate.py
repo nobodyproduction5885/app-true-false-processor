@@ -126,7 +126,7 @@ def _check_name(name: str, seen: set[str]) -> None:
         raise ReleaseVerificationError("prohibited or duplicate archive path")
     seen.add(key)
     if ".github" in parts:
-        raise ReleaseVerificationError("disabled GitHub automation configuration")
+        raise ReleaseVerificationError("GitHub automation configuration in package")
     if "validation-workspace" in parts:
         raise ReleaseVerificationError("test workspace")
     if (set(parts) & {"snapshots", "downloads", ".git", "node_modules", "__pycache__",
