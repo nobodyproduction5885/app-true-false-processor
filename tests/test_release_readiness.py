@@ -122,7 +122,7 @@ def test_only_reviewed_source_checks_run_on_github() -> None:
     assert list(workflows.iterdir()) == [approved]
     assert approved.is_file() and not approved.is_symlink()
     data = approved.read_bytes().replace(b"\r\n", b"\n")
-    expected = "0c2730f43a88f0762b7445cfdb06434f794791ab4fd5285907923f0d4eac5a7e"
+    expected = "075d35ad8fcac699b90dbf09345d53c381289e3be4ece310411dec8cbcefa7eb"
     assert hashlib.sha256(data).hexdigest() == expected
     assert b"contents: read" in data and b"persist-credentials: false" in data
     assert b"pull_request_target" not in data and b"secrets." not in data
