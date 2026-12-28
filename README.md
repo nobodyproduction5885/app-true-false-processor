@@ -1,22 +1,33 @@
 # True False Processor
 
-Record and evaluate structured statements with supporting evidence.
+**Application** · Source under review
 
-## Source overview
+Record structured statements, supporting evidence and follow-up decisions.
 
-The workspace includes `src/`, `tests/`, `examples/`.
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-This source snapshot is under review. Some assets, datasets and local configuration may be absent. The checks below cover selected components. Full runtime behavior remains unverified.
+## Try a small example
 
-## Local data
+Start with [`examples/human-review-decisions.json`](examples/human-review-decisions.json).
 
-Keep personal workspaces, browser profiles, credentials, backups and exports outside this checkout. Use fictional test inputs. Review changes in a separate copy before sharing. Ignore rules cannot protect tracked files.
+Review the [0.9.0 alpha evaluation rules](SPEC.md) and [workspace guides](docs/index.md). Read a decision alongside its supporting evidence. Keep unsupported assertions unresolved. Check that a saved review retains the original input and the reviewer rationale.
 
+## Scope and data
 
-## Source checks
+Treat evaluations as records tied to stated evidence. Keep unresolved claims visible and use fictional records for backup and restore tests.
 
-- Build the Python wheel with python -m build --wheel.
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
+
+## Check the source
+
+Use a dedicated Python environment that meets the [project requirements](pyproject.toml). Install the Python `build` frontend in that environment before building a wheel. Start in a clean checkout at the repository root.
+
+```sh
+python -m build --wheel
+```
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-MIT. See the root license file for the applicable terms. Third-party material retains its own terms.
+[MIT](LICENSE) applies to the original project material. Third-party components retain their own terms.

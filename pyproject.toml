@@ -71,7 +71,7 @@ dev = [
 true-false-processor = "true_false_processor.cli:main"
 
 [project.urls]
-
+Repository = "https://github.com/nobodyproduction5885/app-true-false-processor"
 
 
 
