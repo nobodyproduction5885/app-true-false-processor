@@ -1,0 +1,597 @@
+{
+  "author": "Nobodyworld",
+  "components": [
+    {
+      "component_id": "personal_operating_profile",
+      "parameterized": false,
+      "root_order": 10,
+      "target_role": "human",
+      "template": {
+        "attributes": [
+          {
+            "archived": false,
+            "attribute_class": "personal_disposition",
+            "concept_id": "curiosity",
+            "description": "A self-reported tendency toward exploration and inquiry.",
+            "group": "Personal profile",
+            "high_label": "active exploration of unfamiliar approaches",
+            "id": "personal_curiosity_tendency",
+            "low_label": "preference for familiar approaches",
+            "order": 10,
+            "subject_scope": "person",
+            "title": "Personal Curiosity Tendency"
+          },
+          {
+            "archived": false,
+            "attribute_class": "operating_capacity",
+            "concept_id": "structure",
+            "description": "A self-reported capacity to create and maintain useful personal structure.",
+            "group": "Personal operating capacities",
+            "high_label": "consistent use of supportive personal structure",
+            "id": "personal_structure_capacity",
+            "low_label": "limited use of supportive personal structure",
+            "order": 20,
+            "subject_scope": "person",
+            "title": "Personal Structure Capacity"
+          },
+          {
+            "archived": false,
+            "attribute_class": "operating_capacity",
+            "concept_id": "agency",
+            "description": "A self-reported capacity to begin and own actions within existing authority.",
+            "group": "Personal operating capacities",
+            "high_label": "readiness to initiate and own available action",
+            "id": "personal_agency_capacity",
+            "low_label": "hesitation to initiate or own available action",
+            "order": 30,
+            "subject_scope": "person",
+            "title": "Personal Agency Capacity"
+          },
+          {
+            "archived": false,
+            "attribute_class": "operating_capacity",
+            "concept_id": "reflection",
+            "description": "A self-reported habit of reviewing choices, priorities, and lessons.",
+            "group": "Personal operating capacities",
+            "high_label": "consistent deliberate review of choices and learning",
+            "id": "reflective_practice",
+            "low_label": "limited deliberate review of choices and learning",
+            "order": 40,
+            "subject_scope": "person",
+            "title": "Reflective Practice"
+          },
+          {
+            "archived": false,
+            "attribute_class": "operating_capacity",
+            "concept_id": "adaptability",
+            "description": "A self-reported capacity to revise plans and recover useful action.",
+            "group": "Personal operating capacities",
+            "high_label": "capacity to adjust after change or failure",
+            "id": "personal_adaptability_capacity",
+            "low_label": "difficulty adjusting after change or failure",
+            "order": 50,
+            "subject_scope": "person",
+            "title": "Personal Adaptability Capacity"
+          },
+          {
+            "archived": false,
+            "attribute_class": "operating_capacity",
+            "concept_id": "connection",
+            "description": "A self-reported capacity to maintain relationships and seek useful help.",
+            "group": "Personal operating capacities",
+            "high_label": "active maintenance of support and timely help-seeking",
+            "id": "connection_help_seeking_capacity",
+            "low_label": "limited maintenance of support and help-seeking",
+            "order": 60,
+            "subject_scope": "person",
+            "title": "Connection and Help-Seeking Capacity"
+          }
+        ],
+        "author": "",
+        "content_sha256": "99DAAD00DBB4B35B9D5AC6B73AD47B4DFAAF9772E29079AA64A3CE9FDCBA5790",
+        "created_at": "2026-08-10T00:00:00Z",
+        "description": "Personal dispositions and operating capacities.",
+        "nodes": [
+          {
+            "archived": false,
+            "description": "Self-reported personal dispositions and operating capacities.",
+            "id": "personal_profile",
+            "kind": "domain",
+            "order": 10,
+            "parent_id": null,
+            "title": "Personal Profile"
+          }
+        ],
+        "questions": [
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_curiosity_tendency",
+                "false_explanation": "You report preferring familiar approaches in this context.",
+                "false_points": -1.0,
+                "rationale": "Enjoyment of unfamiliar approaches is direct self-report evidence of curiosity.",
+                "role": "primary",
+                "true_explanation": "You report enjoying unfamiliar approaches.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_explore",
+            "node_id": "personal_profile",
+            "order": 10,
+            "review_cadence_days": 90,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "persistent_tendency",
+            "text": "I enjoy exploring unfamiliar approaches.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_curiosity_tendency",
+                "false_explanation": "You do not currently report extending inquiry beyond minimum requirements.",
+                "false_points": -1.0,
+                "rationale": "Voluntary inquiry is direct evidence of curiosity.",
+                "role": "primary",
+                "true_explanation": "You report regularly extending inquiry beyond minimum requirements.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_questions",
+            "node_id": "personal_profile",
+            "order": 20,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I regularly ask questions beyond what is required.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_curiosity_tendency",
+                "false_explanation": "You do not currently report deliberately seeking novelty.",
+                "false_points": -1.0,
+                "rationale": "Deliberate exposure to novelty supports curiosity.",
+                "role": "primary",
+                "true_explanation": "You report deliberately seeking new ideas or experiences.",
+                "true_points": 1.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_novelty",
+            "node_id": "personal_profile",
+            "order": 30,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I deliberately expose myself to new ideas or experiences.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_structure_capacity",
+                "false_explanation": "You do not consistently report defining plans before complex work.",
+                "false_points": -1.0,
+                "rationale": "Planning before complex work directly reflects personal structure capacity.",
+                "role": "primary",
+                "true_explanation": "You report defining plans before complex work.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_plan",
+            "node_id": "personal_profile",
+            "order": 40,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I usually define a plan before beginning complex work.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_structure_capacity",
+                "false_explanation": "You do not currently maintain reliable systems for commitments.",
+                "false_points": -1.0,
+                "rationale": "Maintaining simple reminder systems directly reflects supportive structure.",
+                "role": "primary",
+                "true_explanation": "You report maintaining simple systems for commitments.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_systems",
+            "node_id": "personal_profile",
+            "order": 50,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I maintain simple systems that help me remember commitments.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_structure_capacity",
+                "false_explanation": "You indicate that you do not generally avoid useful structure.",
+                "false_points": 1.0,
+                "rationale": "Avoiding useful structure limits personal structure capacity.",
+                "role": "primary",
+                "true_explanation": "You report avoiding structure even when it would be useful.",
+                "true_points": -2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_flexible_only",
+            "node_id": "personal_profile",
+            "order": 60,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I avoid structure even when repeated work would benefit from it.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_agency_capacity",
+                "false_explanation": "You currently report relying more on external prompting to begin useful work.",
+                "false_points": -1.0,
+                "rationale": "Self-initiation within available authority directly reflects agency capacity.",
+                "role": "primary",
+                "true_explanation": "You report being able to begin useful work without external prompting.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_start",
+            "node_id": "personal_profile",
+            "order": 70,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I can begin useful work without waiting for someone to prompt me.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_agency_capacity",
+                "false_explanation": "You do not consistently report owning decisions within your authority.",
+                "false_points": -1.0,
+                "rationale": "Owning available decisions directly reflects agency capacity.",
+                "role": "primary",
+                "true_explanation": "You report taking responsibility for decisions within your authority.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_ownership",
+            "node_id": "personal_profile",
+            "order": 80,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I take responsibility for decisions that are mine to make.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_agency_capacity",
+                "false_explanation": "You indicate that you generally act without unnecessary permission-seeking.",
+                "false_points": 1.0,
+                "rationale": "Waiting for unnecessary permission limits agency capacity.",
+                "role": "primary",
+                "true_explanation": "You report sometimes waiting for permission despite having authority to act.",
+                "true_points": -2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_permission",
+            "node_id": "personal_profile",
+            "order": 90,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I often wait for permission when I already have enough authority to act.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "reflective_practice",
+                "false_explanation": "You do not consistently report reviewing choices after seeing results.",
+                "false_points": -1.0,
+                "rationale": "Reviewing choices after outcomes is direct evidence of reflective practice.",
+                "role": "primary",
+                "true_explanation": "You report reviewing important choices after seeing results.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_review",
+            "node_id": "personal_profile",
+            "order": 100,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I review important choices after I see their results.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "reflective_practice",
+                "false_explanation": "The reasons behind current priorities are not consistently clear to you.",
+                "false_points": -1.0,
+                "rationale": "Naming reasons behind priorities reflects deliberate reflection.",
+                "role": "primary",
+                "true_explanation": "You report being able to explain the reasons behind current priorities.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_name_reason",
+            "node_id": "personal_profile",
+            "order": 110,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I can usually name the reason behind my current priorities.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "reflective_practice",
+                "false_explanation": "You indicate that you generally pause to review what was learned.",
+                "false_points": 1.0,
+                "rationale": "Moving on without reviewing learning limits reflective practice.",
+                "role": "primary",
+                "true_explanation": "You report frequently moving on without reviewing what was learned.",
+                "true_points": -2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_rush",
+            "node_id": "personal_profile",
+            "order": 120,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I frequently move to the next task without reflecting on what I learned.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_adaptability_capacity",
+                "false_explanation": "You do not consistently report revising plans when evidence changes.",
+                "false_points": -1.0,
+                "rationale": "Revising plans when evidence changes directly reflects adaptability.",
+                "role": "primary",
+                "true_explanation": "You report being able to revise plans when evidence changes.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_adjust",
+            "node_id": "personal_profile",
+            "order": 130,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I can revise a plan when evidence changes.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_adaptability_capacity",
+                "false_explanation": "You do not consistently derive a next action from failure.",
+                "false_points": -1.0,
+                "rationale": "Extracting a next action from failure reflects adaptive recovery.",
+                "role": "primary",
+                "true_explanation": "You report being able to derive a next action from failure.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_failure",
+            "node_id": "personal_profile",
+            "order": 140,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I can extract a next action from a failed attempt.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "personal_adaptability_capacity",
+                "false_explanation": "You indicate that unexpected change does not usually block progress for long.",
+                "false_points": 1.0,
+                "rationale": "Extended disruption after change limits adaptability capacity.",
+                "role": "primary",
+                "true_explanation": "You report that unexpected change can block useful progress for a long time.",
+                "true_points": -2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_change",
+            "node_id": "personal_profile",
+            "order": 150,
+            "review_cadence_days": 90,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "persistent_tendency",
+            "text": "Unexpected change usually prevents me from making useful progress for a long time.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "connection_help_seeking_capacity",
+                "false_explanation": "You do not consistently seek feedback before isolation becomes a problem.",
+                "false_points": -1.0,
+                "rationale": "Timely feedback-seeking directly reflects connection and help-seeking capacity.",
+                "role": "primary",
+                "true_explanation": "You report seeking feedback before isolation becomes a problem.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_feedback",
+            "node_id": "personal_profile",
+            "order": 160,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I seek useful feedback before isolation becomes a problem.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "connection_help_seeking_capacity",
+                "false_explanation": "You do not consistently maintain important relationships intentionally.",
+                "false_points": -1.0,
+                "rationale": "Intentional relationship maintenance directly reflects connection capacity.",
+                "role": "primary",
+                "true_explanation": "You report intentionally maintaining important relationships.",
+                "true_points": 2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_maintain",
+            "node_id": "personal_profile",
+            "order": 170,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I intentionally maintain relationships that matter to me.",
+            "true_answer_text": ""
+          },
+          {
+            "active": true,
+            "contributions": [
+              {
+                "attribute_id": "connection_help_seeking_capacity",
+                "false_explanation": "You indicate that you do not generally avoid materially useful help.",
+                "false_points": 1.0,
+                "rationale": "Avoiding materially useful help limits help-seeking capacity.",
+                "role": "primary",
+                "true_explanation": "You report avoiding help even when it could materially improve the outcome.",
+                "true_points": -2.0
+              }
+            ],
+            "description": "",
+            "false_answer_text": "",
+            "id": "personal_help",
+            "node_id": "personal_profile",
+            "order": 180,
+            "review_cadence_days": 30,
+            "subject_scope": "person",
+            "tags": [],
+            "temporal_class": "current_habit",
+            "text": "I avoid asking for help even when another person could materially improve the outcome.",
+            "true_answer_text": ""
+          }
+        ],
+        "root_node_id": "personal_profile",
+        "schema_version": "1.0",
+        "source_package_version": "0.6.0",
+        "tags": [],
+        "template_id": "template_personal_operating_profile_personal_profile",
+        "title": "Personal Operating Profile"
+      },
+      "title": "Personal Operating Profile"
+    }
+  ],
+  "content_sha256": "BD6D7CA1EA518E77D92110F0CD6AE4349B228083BC8F7811F52C7356EDE03477",
+  "created_at": "2026-08-10T00:00:00Z",
+  "description": "Six explicitly scoped personal disposition and operating-capacity measures.",
+  "limitations": [
+    "Scores depend on the configured questions, explicit points, completeness, and current answers.",
+    "Structural quality checks are not psychometric validation.",
+    "This pack provides transparent self-report structure, not diagnosis or objective truth."
+  ],
+  "minimum_package_version": "0.6.0",
+  "pack_id": "personal_operating_profile",
+  "pack_version": "1.0.0",
+  "purpose": "Support low-stakes reflection on current personal tendencies and capacities.",
+  "quality": {
+    "measure_count": 6,
+    "node_count": 1,
+    "primary_contribution_count": 18,
+    "question_count": 18,
+    "reverse_scored_question_count": 5,
+    "secondary_contribution_count": 0,
+    "structural_only": true,
+    "warning_count": 0
+  },
+  "schema_version": "1.0",
+  "source_package_version": "0.6.0",
+  "tags": [
+    "operating-capacity",
+    "person",
+    "reflection"
+  ],
+  "title": "Personal Operating Profile"
+}

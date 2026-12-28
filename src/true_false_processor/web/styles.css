@@ -283,3 +283,27 @@ th, td { text-align: left; padding: .35rem; border-bottom: 1px solid var(--borde
 @media (prefers-reduced-motion: reduce) {
   #progress-fill, #toast { transition: none; }
 }
+
+/* Shared workspace surfaces and compact authoring forms. */
+[hidden] { display: none !important; }
+main { max-width: 1800px; margin: 0 auto; }
+main section, main form, main aside, main div { min-width: 0; }
+.surface, #truth-ledger, .follow-through-dashboard { margin: 1rem; padding: clamp(.8rem, 2vw, 1.5rem); border-radius: .9rem; }
+.surface { background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow); }
+.surface h3 { margin: 0 0 .9rem; }
+.surface form, .surface label, .manager label { display: grid; gap: .45rem; }
+.surface form { padding: .8rem 0; grid-template-columns: repeat(auto-fit,minmax(min(15rem,100%),1fr)); align-items: end; }
+.surface form textarea, .surface form div, .surface form [role=alert] { grid-column: 1 / -1; }
+.surface input:not([type=radio]):not([type=checkbox]), .surface textarea, .surface select { width: 100%; min-width: 0; }
+.surface button, .surface label { margin-block: .4rem; }
+.surface button { white-space: normal; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+#truth-owner-dialog { max-width: min(44rem, 94vw); color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 1rem; }
+#truth-owner-dialog::backdrop { background: rgb(12 20 40 / .5); }
+.surface pre, #truth-owner-dialog, .surface { overflow-wrap: anywhere; }
+pre { white-space: pre-wrap; max-width: 100%; }
+@media (max-width: 720px) {
+  .surface, #truth-ledger, .follow-through-dashboard, .studio-workspace { margin: .4rem; padding: .65rem; }
+  .surface form { grid-template-columns: minmax(0, 1fr); }
+  .topbar, .app-mode-nav { flex-wrap: wrap; }
+}

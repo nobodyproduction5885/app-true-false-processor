@@ -1,0 +1,1014 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>True False Processor · Workspace</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/lifecycle.css">
+<link rel="stylesheet" href="/packs.css">
+<link rel="stylesheet" href="/follow-through.css">
+<link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/truth.css">
+<script src="/errors.js" defer></script>
+<script src="/app.js" defer></script>
+<script src="/lifecycle.js" defer></script>
+<script src="/packs.js" defer></script>
+<script src="/follow-through.js" defer></script>
+<script src="/studio.js" defer></script>
+<script src="/truth.js" defer></script>
+</head>
+<body data-app-mode="answer">
+<header class="topbar">
+<div>
+<p class="eyebrow">True False Processor</p>
+<h1 id="workspace-title">Workspace</h1>
+</div>
+<div class="top-actions">
+<button id="refresh" type="button" >Refresh</button>
+<button id="export-json" type="button" >Export JSON</button>
+<button id="export-html" type="button" >Export HTML</button>
+</div>
+</header>
+<nav id="app-mode-nav" class="app-mode-nav" aria-label="Workspace modes">
+<button id="app-mode-answer" type="button" >Answer</button>
+<button id="app-mode-review" type="button" >Review</button>
+<button id="app-mode-insights" type="button" >Insights</button>
+<button id="app-mode-follow-through" type="button" >Follow through</button>
+<button id="app-mode-history" type="button" >History</button>
+<button id="app-mode-studio" type="button" >Studio</button>
+<button id="app-mode-ledger" type="button" >Ledger</button>
+</nav>
+<main>
+<section data-app-mode-panel="answer review insights">
+<div class="layout">
+<aside class="sidebar">
+<h3>Workspace</h3>
+<div id="hierarchy" class="tree">
+</div>
+<details class="manager">
+<summary>Quick creation</summary>
+<form id="project-form">
+<label for="project-title">Project name<input id="project-title" type="text" >
+</label>
+<button type="submit" >Add project</button>
+</form>
+<form id="category-form">
+<label for="category-parent">Parent<select id="category-parent">
+</select>
+</label>
+<label for="category-title">Title<input id="category-title" type="text" >
+</label>
+<button type="submit" >Add category</button>
+</form>
+<form id="attribute-form">
+<label for="attribute-title">Title<input id="attribute-title" type="text" >
+</label>
+<label for="attribute-concept">Concept<input id="attribute-concept" type="text" >
+</label>
+<label for="attribute-group">Group<input id="attribute-group" type="text" >
+</label>
+<label for="attribute-scope">Subject<select id="attribute-scope">
+<option value="person">Person</option>
+<option value="project">Project</option>
+<option value="portfolio">Portfolio</option>
+<option value="relationship">Relationship</option>
+<option value="legacy">Legacy</option>
+</select>
+</label>
+<label for="attribute-class">Measure class<select id="attribute-class">
+<option value="personal_disposition">Personal disposition</option>
+<option value="operating_capacity">Operating capacity</option>
+<option value="project_health">Project health</option>
+<option value="portfolio_fit">Portfolio fit</option>
+<option value="relationship_fit">Relationship fit</option>
+<option value="legacy_mixed">Legacy mixed</option>
+</select>
+</label>
+<label for="attribute-low-label">Low label<input id="attribute-low-label" type="text" >
+</label>
+<label for="attribute-high-label">High label<input id="attribute-high-label" type="text" >
+</label>
+<button type="submit" >Add measure</button>
+</form>
+<form id="question-form">
+<label for="question-node">Node<select id="question-node">
+</select>
+</label>
+<label for="question-attribute">Attribute<select id="question-attribute">
+</select>
+</label>
+<label for="custom-question-text">Question<textarea id="custom-question-text" rows="3" >
+</textarea>
+</label>
+<label for="question-temporal-class">Time frame<select id="question-temporal-class">
+<option value="current_state">Current state</option>
+<option value="persistent_tendency">Persistent tendency</option>
+<option value="current_habit">Current habit</option>
+<option value="milestone">Milestone</option>
+<option value="periodic_review">Periodic review</option>
+<option value="event_observation">Event observation</option>
+<option value="legacy_unspecified">Legacy unspecified</option>
+</select>
+</label>
+<label for="question-cadence">Cadence<input id="question-cadence" type="number" >
+</label>
+<label for="question-rationale">Rationale<textarea id="question-rationale" rows="3" >
+</textarea>
+</label>
+<label for="true-points">True points<input id="true-points" type="number" value="2">
+</label>
+<label for="false-points">False points<input id="false-points" type="number" value="-1">
+</label>
+<label for="true-explanation">True explanation<input id="true-explanation" type="text" >
+</label>
+<label for="false-explanation">False explanation<input id="false-explanation" type="text" >
+</label>
+<button type="submit" >Add question</button>
+</form>
+</details>
+</aside>
+<section class="question-panel">
+<p id="scope-path" class="eyebrow">
+</p>
+<h2 id="scope-title">Questions</h2>
+<div id="progress">
+</div>
+<div class="progress-track">
+<div id="progress-fill">
+</div>
+</div>
+<div id="review-dashboard" class="review-dashboard">
+<h3>Review queue</h3>
+<div id="review-freshness">
+</div>
+<div class="review-counts">
+<article>
+<strong id="review-due-count">0</strong>
+<span>Due</span>
+</article>
+<article>
+<strong id="review-unanswered-count">0</strong>
+<span>Unanswered</span>
+</article>
+<article>
+<strong id="review-current-count">0</strong>
+<span>Current</span>
+</article>
+<article>
+<strong id="review-untracked-count">0</strong>
+<span>Untracked</span>
+</article>
+<article>
+<strong id="review-unscheduled-count">0</strong>
+<span>Unscheduled</span>
+</article>
+</div>
+<div id="review-next-due">
+</div>
+<div id="review-most-overdue">
+</div>
+<div class="review-actions">
+<button id="start-review-due" type="button" >Due</button>
+<button id="start-review-unanswered" type="button" >Unanswered</button>
+<button id="start-review-combined" type="button" >Due or unanswered</button>
+<button id="start-review-full" type="button" >All questions</button>
+</div>
+<div id="active-review" class="active-review" hidden>
+<div id="active-review-title">
+</div>
+<div id="active-review-mode">
+</div>
+<div id="active-review-progress">
+</div>
+<span>Reviewed <strong id="session-reviewed-count">0</strong>
+</span>
+<span>Remaining <strong id="session-remaining-count">0</strong>
+</span>
+<span>Changed <strong id="session-changed-count">0</strong>
+</span>
+<span>Reaffirmed <strong id="session-reaffirmed-count">0</strong>
+</span>
+<span>Cleared <strong id="session-cleared-count">0</strong>
+</span>
+<button id="complete-review" type="button" >Complete review</button>
+<button id="abandon-review" type="button" >Abandon review</button>
+</div>
+<div id="review-feedback" role="status" aria-live="polite">
+</div>
+<div id="review-completion-summary">
+</div>
+<div id="recent-review-sessions">
+</div>
+</div>
+<div id="question-card" class="question-card">
+<div id="question-position">
+</div>
+<h3 id="question-text">Choose a question</h3>
+<div id="question-description">
+</div>
+<div id="question-semantics">
+</div>
+<div id="question-previous-answer">
+</div>
+<div id="question-review-status">
+</div>
+<div id="question-last-reviewed">
+</div>
+<div id="question-due">
+</div>
+<div class="answer-buttons">
+<button id="answer-true" type="button" class="answer true">True</button>
+<button id="answer-false" type="button" class="answer false">False</button>
+</div>
+<button id="answer-clear" type="button" class="answer clear">Clear answer</button>
+<div class="question-nav">
+<button id="previous-question" type="button" >Previous</button>
+<button id="next-question" type="button" >Next</button>
+</div>
+</div>
+<details class="manager">
+<summary>Response history</summary>
+<div id="response-history" class="response-history">
+</div>
+</details>
+</section>
+<aside class="score-panel">
+<h2 id="score-title">Insights</h2>
+<div id="score-completeness">
+</div>
+<div id="score-review-summary">
+</div>
+<div id="radar">
+</div>
+<div id="insights" class="insight-list">
+</div>
+<div id="concept-groups" class="concept-groups">
+</div>
+<div id="attribute-bars">
+</div>
+<div id="evidence">
+</div>
+<div id="recent-review-evidence">
+</div>
+</aside>
+</div>
+</section>
+<section data-app-mode-panel="follow-through" hidden>
+<div id="follow-through-dashboard" class="follow-through-dashboard" data-revision-state="idle">
+<h2>Follow-through</h2>
+<p class="muted">No action is created automatically. A comparison between snapshots cannot establish causation.</p>
+<div id="follow-through-summary">
+</div>
+<div class="review-counts">
+<article>
+<strong id="follow-through-count-planned">0</strong>
+<span>Planned</span>
+</article>
+<article>
+<strong id="follow-through-count-active">0</strong>
+<span>Active</span>
+</article>
+<article>
+<strong id="follow-through-count-completed">0</strong>
+<span>Completed</span>
+</article>
+<article>
+<strong id="follow-through-count-abandoned">0</strong>
+<span>Abandoned</span>
+</article>
+</div>
+<section class="surface">
+<h3>Find a record</h3>
+<label for="follow-through-search">Search<input id="follow-through-search" type="search" >
+</label>
+<label for="follow-through-status-filter">Status<select id="follow-through-status-filter">
+<option value="">All</option>
+<option value="planned">Planned</option>
+<option value="active">Active</option>
+<option value="completed">Completed</option>
+<option value="abandoned">Abandoned</option>
+</select>
+</label>
+<label for="follow-through-type-filter">Record type<select id="follow-through-type-filter">
+<option value="">All</option>
+<option value="action">Action</option>
+<option value="experiment">Experiment</option>
+<option value="decision">Decision</option>
+<option value="observation">Observation</option>
+</select>
+</label>
+<label for="follow-through-node-filter">Node filter<select id="follow-through-node-filter">
+</select>
+</label>
+<label for="follow-through-measure-filter">Measure filter<select id="follow-through-measure-filter">
+</select>
+</label>
+<div id="follow-through-list">
+</div>
+</section>
+<section class="surface">
+<h3>Selected record</h3>
+<div id="follow-through-selected-title">
+</div>
+<div id="follow-through-selected-status">
+</div>
+<div id="follow-through-selected-links">
+</div>
+<div id="follow-through-selected-description">
+</div>
+<div id="follow-through-selected-rationale">
+</div>
+<label for="follow-through-transition-note">Transition note<textarea id="follow-through-transition-note" rows="3" >
+</textarea>
+</label>
+<button id="follow-through-activate" type="button" >Activate</button>
+<button id="follow-through-complete" type="button" >Complete</button>
+<button id="follow-through-abandon" type="button" >Abandon</button>
+<form id="follow-through-observation-form">
+<label for="follow-through-observation">Observation<textarea id="follow-through-observation" rows="3" >
+</textarea>
+</label>
+<button id="follow-through-observe" type="submit" >Save observation</button>
+</form>
+<div id="follow-through-event-timeline">
+</div>
+</section>
+<section class="surface">
+<h3>Record details</h3>
+<form id="follow-through-create-form">
+<label for="follow-through-record-type">Type<select id="follow-through-record-type">
+<option value="action">Action</option>
+<option value="experiment">Experiment</option>
+<option value="decision">Decision</option>
+<option value="observation">Observation</option>
+</select>
+</label>
+<label for="follow-through-node-id">Node id<select id="follow-through-node-id">
+</select>
+</label>
+<label for="follow-through-title">Title<input id="follow-through-title" type="text" >
+</label>
+<label for="follow-through-description">Description<textarea id="follow-through-description" rows="3" >
+</textarea>
+</label>
+<label for="follow-through-target-date">Target date<input id="follow-through-target-date" type="date" >
+</label>
+<label for="follow-through-rationale">Rationale<textarea id="follow-through-rationale" rows="3" >
+</textarea>
+</label>
+<label for="follow-through-tags">Tags<input id="follow-through-tags" type="text" >
+</label>
+<div id="follow-through-source-links">
+</div>
+<label for="follow-through-confirm-create">I chose to create this record<input id="follow-through-confirm-create" type="checkbox" >
+</label>
+<button id="follow-through-create" type="submit" >Create record</button>
+<button id="follow-through-update" type="button" >Update selected record</button>
+<button id="follow-through-clear-draft" type="button" >Clear draft</button>
+</form>
+</section>
+<section class="surface">
+<h3>Snapshot comparison</h3>
+<label for="follow-through-baseline-snapshot">Baseline snapshot<select id="follow-through-baseline-snapshot">
+</select>
+</label>
+<label for="follow-through-follow-up-snapshot">Follow up snapshot<select id="follow-through-follow-up-snapshot">
+</select>
+</label>
+<button id="follow-through-link-baseline" type="button" >Link baseline</button>
+<button id="follow-through-link-follow-up" type="button" >Link follow up</button>
+<label for="follow-through-longitudinal-attribute">Longitudinal attribute<select id="follow-through-longitudinal-attribute">
+</select>
+</label>
+<div id="follow-through-longitudinal-summary">
+</div>
+<div id="follow-through-measure-timeline">
+</div>
+<div id="follow-through-definition-warning">
+</div>
+<div id="follow-through-noncausality">
+</div>
+<div id="follow-through-project-matrix">
+</div>
+<button id="follow-through-refresh-matrix" type="button" >Refresh matrix</button>
+<button id="follow-through-export-json" type="button" >Export json</button>
+<button id="follow-through-export-html" type="button" >Export html</button>
+</section>
+<div id="follow-through-feedback" role="status" aria-live="polite">
+</div>
+</div>
+</section>
+<section data-app-mode-panel="history" hidden>
+<section class="surface">
+<h3>Snapshots</h3>
+<button id="save-snapshot" type="button" >Quick snapshot</button>
+<form id="snapshot-form">
+<label for="snapshot-label">Snapshot label<input id="snapshot-label" type="text" >
+</label>
+<button type="submit" >Save snapshot</button>
+</form>
+<label for="snapshot-select">Compare with<select id="snapshot-select">
+</select>
+</label>
+<button id="compare-snapshot" type="button" >Compare</button>
+<div id="snapshot-comparison">
+</div>
+</section>
+<section class="surface" id="lifecycle-panel">
+<h3>Find and revise definitions</h3>
+<label for="workspace-search">Workspace search<input id="workspace-search" type="search" >
+</label>
+<label for="search-entity-type">Type<select id="search-entity-type">
+<option value="">All</option>
+<option value="node">Node</option>
+<option value="measure">Measure</option>
+<option value="question">Question</option>
+</select>
+</label>
+<label for="search-archived-state">Archived<select id="search-archived-state">
+<option value="">All</option>
+<option value="false">False</option>
+<option value="true">True</option>
+</select>
+</label>
+<div id="search-results">
+</div>
+<div id="selected-entity-type">
+</div>
+<div id="selected-entity-title">
+</div>
+<form id="selected-node-form">
+<label for="selected-node-title">Title<input id="selected-node-title" type="text" >
+</label>
+<label for="selected-node-description">Description<textarea id="selected-node-description" rows="3" >
+</textarea>
+</label>
+<label for="selected-node-order">Order<input id="selected-node-order" type="number" >
+</label>
+<label for="selected-node-parent">Parent<select id="selected-node-parent">
+</select>
+</label>
+<button id="archive-node" type="button" >Archive node</button>
+<button id="restore-node" type="button" >Restore node</button>
+<button id="clone-node" type="button" >Clone node</button>
+<button id="preview-node-edit" type="submit" >Preview node changes</button>
+</form>
+<form id="selected-measure-form">
+<label for="selected-measure-title">Title<input id="selected-measure-title" type="text" >
+</label>
+<label for="selected-measure-description">Description<textarea id="selected-measure-description" rows="3" >
+</textarea>
+</label>
+<label for="selected-measure-group">Group<input id="selected-measure-group" type="text" >
+</label>
+<button id="archive-measure" type="button" >Archive measure</button>
+<button id="restore-measure" type="button" >Restore measure</button>
+<button id="preview-measure-edit" type="submit" >Preview measure changes</button>
+</form>
+<form id="selected-question-form">
+<label for="selected-question-text">Text<textarea id="selected-question-text" rows="3" >
+</textarea>
+</label>
+<label for="selected-question-description">Description<textarea id="selected-question-description" rows="3" >
+</textarea>
+</label>
+<label for="selected-question-order">Order<input id="selected-question-order" type="number" >
+</label>
+<button id="archive-question" type="button" >Archive question</button>
+<button id="restore-question" type="button" >Restore question</button>
+<button id="preview-question-edit" type="submit" >Preview question changes</button>
+</form>
+<div id="lifecycle-preview">
+</div>
+<button id="apply-lifecycle-preview" type="button" disabled>Apply preview</button>
+<div id="lifecycle-feedback" role="status" aria-live="polite">
+</div>
+</section>
+<section class="surface">
+<h3>Templates and backup</h3>
+<button id="backup-download" type="button" >Download backup</button>
+<button id="template-export" type="button" >Export template</button>
+<label for="template-import-file">File<input id="template-import-file" type="file" >
+</label>
+<label for="template-import-parent">Parent<select id="template-import-parent">
+</select>
+</label>
+<div id="template-inspection">
+</div>
+<button id="template-import-preview" type="button" >Preview</button>
+<button id="template-import-apply" type="button" >Apply</button>
+<div id="template-preview-output">
+</div>
+</section>
+<section class="surface" id="pack-library">
+<h3>Assessment packs</h3>
+<div id="pack-catalog">
+</div>
+<div id="pack-selected-title">
+</div>
+<div id="pack-selected-purpose">
+</div>
+<div id="pack-selected-limitations">
+</div>
+<div id="pack-selected-counts">
+</div>
+<div id="pack-quality-summary">
+</div>
+<div id="pack-quality-findings">
+</div>
+<label for="pack-project-title">Project title<input id="pack-project-title" type="text" >
+</label>
+<button id="pack-preview-install" type="button" >Preview install</button>
+<button id="pack-apply-install" type="button" >Apply install</button>
+<div id="pack-install-preview">
+</div>
+<div id="installed-pack-status">
+</div>
+<label for="pack-local-file">Local file<input id="pack-local-file" type="file" >
+</label>
+<div id="pack-local-inspection">
+</div>
+<div id="pack-builder-nodes">
+</div>
+<h4 id="pack-builder-title">Build a local pack</h4>
+<label for="pack-builder-id">Id<input id="pack-builder-id" type="text" >
+</label>
+<label for="pack-builder-version">Version<input id="pack-builder-version" type="text" >
+</label>
+<label for="pack-builder-title-input">Title input<input id="pack-builder-title-input" type="text" >
+</label>
+<label for="pack-builder-purpose">Purpose<textarea id="pack-builder-purpose" rows="3" >
+</textarea>
+</label>
+<label for="pack-builder-limitations">Limitations<textarea id="pack-builder-limitations" rows="3" >
+</textarea>
+</label>
+<button id="pack-builder-audit" type="button" >Audit</button>
+<button id="pack-builder-export" type="button" >Export</button>
+<div id="pack-feedback" role="status" aria-live="polite">
+</div>
+</section>
+</section>
+<section data-app-mode-panel="studio" hidden>
+<div class="studio-workspace" id="studio-workspace">
+<h2>Authoring studio</h2>
+<p class="muted">Use precise questions and explain each contribution. Unanswered questions stay separate from false answers. Scores carry no claim of psychometric validity.</p>
+<div class="studio-tabs" role="tablist" aria-label="Studio tools">
+<button id="studio-tab-structure" role="tab" aria-controls="studio-node-form" type="button" >Structure</button>
+<button id="studio-tab-measures" role="tab" aria-controls="studio-measure-form" type="button" >Measures</button>
+<button id="studio-tab-questions" role="tab" aria-controls="studio-question-form" type="button" >Questions</button>
+<button id="studio-tab-quality" role="tab" aria-controls="studio-quality-panel" type="button" >Quality</button>
+<button id="studio-tab-setup" role="tab" aria-controls="studio-setup-panel" type="button" >Setup</button>
+<button id="studio-tab-reuse" role="tab" aria-controls="studio-reuse-panel" type="button" >Reuse</button>
+</div>
+<div id="studio-feedback" role="status" aria-live="polite">
+</div>
+<div id="studio-draft-status" role="status" aria-live="polite">
+</div>
+<section class="surface">
+<h3>Definitions</h3>
+<label for="studio-search">Search<input id="studio-search" type="search" >
+</label>
+<label for="studio-filter-type">Type<select id="studio-filter-type">
+<option value="">All</option>
+<option value="node">Node</option>
+<option value="measure">Measure</option>
+<option value="question">Question</option>
+</select>
+</label>
+<label for="studio-filter-state">State<select id="studio-filter-state">
+<option value="">All</option>
+<option value="live">Live</option>
+<option value="archived">Archived</option>
+</select>
+</label>
+<div id="studio-search-summary">
+</div>
+<div id="studio-search-results">
+</div>
+<div id="studio-tree">
+</div>
+<div id="studio-selected-entity">
+</div>
+<button id="studio-new-definition" type="button" >New definition</button>
+</section>
+<section class="surface" data-studio-tab-panel="structure">
+<h3>Structure</h3>
+<form id="studio-node-form" role="tabpanel" aria-labelledby="studio-tab-structure">
+<div id="studio-node-errors" role="alert" hidden>
+</div>
+<details data-studio-advanced-id>
+<summary>Advanced identifier</summary>
+<label for="studio-node-id">Optional identifier<input id="studio-node-id" type="text" >
+</label>
+</details>
+<label for="studio-node-kind">Kind<select id="studio-node-kind">
+<option value="category">Category</option>
+<option value="project">Project</option>
+<option value="domain">Domain</option>
+</select>
+</label>
+<label for="studio-node-title">Title<input id="studio-node-title" type="text" >
+</label>
+<label for="studio-node-description">Description<textarea id="studio-node-description" rows="3" >
+</textarea>
+</label>
+<label for="studio-node-parent">Parent<select id="studio-node-parent">
+</select>
+</label>
+<label for="studio-node-order">Order<input id="studio-node-order" type="number" >
+</label>
+<button id="studio-node-create" type="button" >Create node</button>
+<button id="studio-node-preview" type="button" >Preview edits</button>
+<button id="studio-node-archive" type="button" >Archive</button>
+<button id="studio-node-restore" type="button" >Restore</button>
+<button id="studio-node-clone" type="button" >Clone selected node</button>
+<button id="studio-node-move-up" type="button" >Move up</button>
+<button id="studio-node-move-down" type="button" >Move down</button>
+</form>
+</section>
+<section class="surface" data-studio-tab-panel="measures" hidden>
+<h3>Measures</h3>
+<form id="studio-measure-form" role="tabpanel" aria-labelledby="studio-tab-measures">
+<div id="studio-measure-errors" role="alert" hidden>
+</div>
+<details data-studio-advanced-id>
+<summary>Advanced identifier</summary>
+<label for="studio-measure-id">Optional identifier<input id="studio-measure-id" type="text" >
+</label>
+</details>
+<label for="studio-measure-title">Title<input id="studio-measure-title" type="text" >
+</label>
+<label for="studio-measure-description">Description<textarea id="studio-measure-description" rows="3" >
+</textarea>
+</label>
+<label for="studio-measure-concept-id">Concept id<input id="studio-measure-concept-id" type="text" >
+</label>
+<label for="studio-measure-group">Group<input id="studio-measure-group" type="text" >
+</label>
+<label for="studio-measure-order">Order<input id="studio-measure-order" type="number" >
+</label>
+<label for="studio-measure-class">Measure class<select id="studio-measure-class">
+<option value="personal_disposition">Personal disposition</option>
+<option value="operating_capacity">Operating capacity</option>
+<option value="project_health">Project health</option>
+<option value="portfolio_fit">Portfolio fit</option>
+<option value="relationship_fit">Relationship fit</option>
+<option value="legacy_mixed">Legacy mixed</option>
+</select>
+</label>
+<label for="studio-measure-scope">Subject<select id="studio-measure-scope">
+<option value="person">Person</option>
+<option value="project">Project</option>
+<option value="portfolio">Portfolio</option>
+<option value="relationship">Relationship</option>
+<option value="legacy">Legacy</option>
+</select>
+</label>
+<label for="studio-measure-low-label">Low label<input id="studio-measure-low-label" type="text" >
+</label>
+<label for="studio-measure-high-label">High label<input id="studio-measure-high-label" type="text" >
+</label>
+<button id="studio-measure-create" type="button" >Create measure</button>
+<button id="studio-measure-preview" type="button" >Preview edits</button>
+<button id="studio-measure-archive" type="button" >Archive</button>
+<button id="studio-measure-restore" type="button" >Restore</button>
+</form>
+</section>
+<section class="surface" data-studio-tab-panel="questions" hidden>
+<h3>Questions</h3>
+<form id="studio-question-form" role="tabpanel" aria-labelledby="studio-tab-questions">
+<div id="studio-question-errors" role="alert" hidden>
+</div>
+<details data-studio-advanced-id>
+<summary>Advanced identifier</summary>
+<label for="studio-question-id">Optional identifier<input id="studio-question-id" type="text" >
+</label>
+</details>
+<label for="studio-question-node">Node<select id="studio-question-node">
+</select>
+</label>
+<label for="studio-question-text">Text<textarea id="studio-question-text" rows="3" >
+</textarea>
+</label>
+<label for="studio-question-description">Description<textarea id="studio-question-description" rows="3" >
+</textarea>
+</label>
+<label for="studio-question-tags">Tags<input id="studio-question-tags" type="text" >
+</label>
+<label for="studio-question-order">Order<input id="studio-question-order" type="number" >
+</label>
+<label for="studio-question-scope">Subject<select id="studio-question-scope">
+<option value="person">Person</option>
+<option value="project">Project</option>
+<option value="portfolio">Portfolio</option>
+<option value="relationship">Relationship</option>
+<option value="legacy">Legacy</option>
+</select>
+</label>
+<label for="studio-question-temporal-class">Time frame<select id="studio-question-temporal-class">
+<option value="current_state">Current state</option>
+<option value="persistent_tendency">Persistent tendency</option>
+<option value="current_habit">Current habit</option>
+<option value="milestone">Milestone</option>
+<option value="periodic_review">Periodic review</option>
+<option value="event_observation">Event observation</option>
+<option value="legacy_unspecified">Legacy unspecified</option>
+</select>
+</label>
+<label for="studio-question-cadence">Cadence<input id="studio-question-cadence" type="number" >
+</label>
+<label for="studio-question-true-label">True label<input id="studio-question-true-label" type="text" >
+</label>
+<label for="studio-question-false-label">False label<input id="studio-question-false-label" type="text" >
+</label>
+<div id="studio-question-contributions">
+</div>
+<button id="studio-contribution-add" type="button" >Add contribution</button>
+<div id="studio-live-meaning-preview">
+</div>
+<label for="studio-question-duplicate-id">Copy identifier<input id="studio-question-duplicate-id" type="text" >
+</label>
+<button id="studio-question-duplicate" type="button" >Duplicate</button>
+<button id="studio-question-create" type="button" >Create question</button>
+<button id="studio-question-preview" type="button" >Preview edits</button>
+<button id="studio-question-archive" type="button" >Archive</button>
+<button id="studio-question-restore" type="button" >Restore</button>
+</form>
+<h3 id="studio-bulk-toolbar">Batch changes</h3>
+<label for="studio-bulk-search">Search<input id="studio-bulk-search" type="search" >
+</label>
+<label for="studio-bulk-state">State<select id="studio-bulk-state">
+<option value="">All</option>
+<option value="active">Active</option>
+<option value="inactive">Inactive</option>
+</select>
+</label>
+<div id="studio-bulk-list">
+</div>
+<div id="studio-bulk-selected-count">
+</div>
+<label for="studio-bulk-target-node">Target node<select id="studio-bulk-target-node">
+</select>
+</label>
+<label for="studio-bulk-tags">Tags<input id="studio-bulk-tags" type="text" >
+</label>
+<label for="studio-bulk-remove-tags">Remove tags<input id="studio-bulk-remove-tags" type="text" >
+</label>
+<button id="studio-bulk-move" type="button" >Move</button>
+<button id="studio-bulk-archive" type="button" >Archive</button>
+<button id="studio-bulk-restore" type="button" >Restore</button>
+<button id="studio-bulk-tags-apply" type="button" >Apply tags</button>
+</section>
+<section id="studio-quality-panel" role="tabpanel" aria-labelledby="studio-tab-quality" class="surface" data-studio-tab-panel="quality" hidden>
+<h3>Definition quality</h3>
+<div id="studio-quality-summary">
+</div>
+<div id="studio-quality-results">
+</div>
+</section>
+<section id="studio-setup-panel" role="tabpanel" aria-labelledby="studio-tab-setup" class="surface" data-studio-tab-panel="setup" hidden>
+<h3>Workspace profile</h3>
+<label for="studio-setup-profile">Profile<select id="studio-setup-profile">
+<option value="minimal">Minimal</option>
+<option value="personal">Personal</option>
+<option value="project">Project</option>
+<option value="custom">Custom</option>
+</select>
+</label>
+<button id="studio-setup-preview" type="button" >Preview</button>
+<button id="studio-setup-apply" type="button" >Apply</button>
+<div id="studio-setup-preview-output">
+</div>
+</section>
+<section id="studio-reuse-panel" role="tabpanel" aria-labelledby="studio-tab-reuse" class="surface" data-studio-tab-panel="reuse" hidden>
+<h3>Reuse reviewed definitions</h3>
+<div id="studio-reuse-selection">
+</div>
+<label for="studio-template-parent">Template/pack import parent<select id="studio-template-parent">
+</select>
+</label>
+<label for="studio-local-template-file">Local template file<input id="studio-local-template-file" type="file" >
+</label>
+<label for="studio-local-pack-file">Local pack file<input id="studio-local-pack-file" type="file" >
+</label>
+<button id="studio-template-export" type="button" >Template export</button>
+<button id="studio-template-preview" type="button" >Template preview</button>
+<button id="studio-template-apply" type="button" >Template apply</button>
+<button id="studio-pack-export" type="button" >Pack export</button>
+<button id="studio-pack-preview" type="button" >Pack preview</button>
+<button id="studio-pack-apply" type="button" >Pack apply</button>
+<div id="studio-template-output">
+</div>
+<div id="studio-pack-output">
+</div>
+<div id="studio-pack-status">
+</div>
+</section>
+<div id="studio-preview" class="surface" data-request-state="idle">
+<h3>Review changes</h3>
+<div id="studio-preview-summary">
+</div>
+<details id="studio-preview-advanced">
+<summary>Advanced technical details</summary>
+<pre id="studio-preview-advanced-content">
+</pre>
+</details>
+<button id="studio-preview-apply" type="button" >Apply changes</button>
+<button id="studio-preview-cancel" type="button" >Cancel</button>
+</div>
+</div>
+</section>
+<section id="truth-ledger" data-app-mode-panel="ledger" hidden>
+<h2>Boolean context ledger</h2>
+<p class="muted">True means the authored proposition is established for the selected scope. False explicitly rejects it. Unset inherits the parent value.</p>
+<div id="truth-status" role="status" aria-live="polite">
+</div>
+<section class="surface">
+<h3>Scopes</h3>
+<div id="truth-scope-tree">
+</div>
+<form id="truth-scope-form">
+<label for="truth-scope-kind">Kind<select id="truth-scope-kind">
+<option value="project">Project</option>
+<option value="branch">Branch</option>
+</select>
+</label>
+<label for="truth-scope-id">Id<input id="truth-scope-id" type="text" >
+</label>
+<label for="truth-scope-title">Title<input id="truth-scope-title" type="text" >
+</label>
+<label for="truth-scope-parent">Parent<select id="truth-scope-parent">
+</select>
+</label>
+<label for="truth-scope-ref">Ref<input id="truth-scope-ref" type="text" >
+</label>
+<button type="submit" >Preview new scope</button>
+</form>
+<form id="truth-scope-maintenance-form">
+<label for="truth-selected-scope">Selected scope<select id="truth-selected-scope">
+</select>
+</label>
+<label for="truth-selected-scope-title">Selected scope title<input id="truth-selected-scope-title" type="text" >
+</label>
+<label for="truth-selected-scope-parent">Selected scope parent<select id="truth-selected-scope-parent">
+</select>
+</label>
+<label for="truth-selected-scope-order">Selected scope order<input id="truth-selected-scope-order" type="number" >
+</label>
+<button id="truth-scope-archive" type="button" >Archive scope</button>
+<button type="submit" >Preview scope edit</button>
+</form>
+</section>
+<section class="surface">
+<h3>Statements</h3>
+<form id="truth-definition-form">
+<label for="truth-id">Id<input id="truth-id" type="text" >
+</label>
+<label for="truth-statement">Statement<textarea id="truth-statement" rows="3" >
+</textarea>
+</label>
+<label for="truth-context">Context<textarea id="truth-context" rows="3" >
+</textarea>
+</label>
+<label for="truth-domain">Domain<input id="truth-domain" type="text" >
+</label>
+<label for="truth-default-control">Default control<select id="truth-default-control">
+<option value="owner_only">Owner only</option>
+<option value="scope_override">Scope override</option>
+<option value="editable">Editable</option>
+</select>
+</label>
+<button type="submit" >Preview new statement</button>
+</form>
+<form id="truth-definition-maintenance-form">
+<label for="truth-selected-definition">Definition<select id="truth-selected-definition">
+</select>
+</label>
+<label for="truth-selected-statement">Statement<textarea id="truth-selected-statement" rows="3" >
+</textarea>
+</label>
+<label for="truth-selected-context">Context<textarea id="truth-selected-context" rows="3" >
+</textarea>
+</label>
+<label for="truth-selected-domain">Domain<input id="truth-selected-domain" type="text" >
+</label>
+<label for="truth-selected-order">Order<input id="truth-selected-order" type="number" >
+</label>
+<label for="truth-selected-default-control">Default control<select id="truth-selected-default-control">
+<option value="owner_only">Owner only</option>
+<option value="scope_override">Scope override</option>
+<option value="editable">Editable</option>
+</select>
+</label>
+<button id="truth-definition-archive" type="button" >Archive statement</button>
+<button type="submit" >Preview statement edit</button>
+</form>
+</section>
+<section class="surface">
+<h3>Assignment</h3>
+<form id="truth-assignment-form">
+<label for="truth-assignment-scope">Scope<select id="truth-assignment-scope">
+</select>
+</label>
+<label for="truth-assignment-truth">Truth<select id="truth-assignment-truth">
+</select>
+</label>
+<label>
+<input type="radio" name="truth-value" id="truth-value-true" value="true">True</label>
+<label>
+<input type="radio" name="truth-value" id="truth-value-false" value="false">False</label>
+<label>
+<input type="radio" name="truth-value" id="truth-value-unset" value="unset" checked>Unset / inherit</label>
+<label for="truth-assignment-control">Change control<select id="truth-assignment-control">
+<option value="owner_only">Owner only</option>
+<option value="scope_override">Scope override</option>
+<option value="editable">Editable</option>
+</select>
+</label>
+<button id="truth-change-control" type="button" >Change control</button>
+<button id="truth-reaffirm" type="button" >Reaffirm</button>
+<button type="submit" >Preview assignment</button>
+</form>
+</section>
+<section class="surface">
+<h3>Preview</h3>
+<div id="truth-preview">
+</div>
+<details class="manager"><summary>Technical details</summary>
+<pre id="truth-preview-technical"></pre>
+</details>
+<button id="truth-apply" type="button" disabled>Apply reviewed change</button>
+</section>
+<section class="surface">
+<h3>Effective context</h3>
+<label for="truth-resolved-scope">Resolved scope<select id="truth-resolved-scope">
+</select>
+</label>
+<div id="truth-resolved">
+</div>
+<button id="truth-format-json" type="button" >JSON</button>
+<button id="truth-format-yaml" type="button" >YAML</button>
+<button id="truth-format-markdown" type="button" >Markdown</button>
+<button id="truth-format-agent" type="button" >Agent context</button>
+<pre id="truth-format-output" hidden>
+</pre>
+</section>
+<section class="surface">
+<h3>Proposals and plans</h3>
+<button id="truth-refresh-proposals" type="button" >Refresh proposals</button>
+<div id="truth-proposals">
+</div>
+<div id="truth-proposal-review">
+</div>
+<form id="truth-plan-form">
+<label for="truth-plan-default-scope">Default scope<select id="truth-plan-default-scope">
+</select>
+</label>
+<label for="truth-plan-select-all">Select all<input id="truth-plan-select-all" type="checkbox" >
+</label>
+<div id="truth-plan-rows">
+</div>
+<button type="submit" >Preview plan</button>
+</form>
+<form id="truth-plan-import-form">
+<label for="truth-plan-json">Plan json<textarea id="truth-plan-json" rows="3" >
+</textarea>
+</label>
+<button type="submit" >Review JSON plan</button>
+</form>
+<div id="truth-plan-review-panel" hidden>
+<div id="truth-plan-review">
+</div>
+<button id="truth-plan-apply" type="button" disabled>Apply reviewed plan</button>
+</div>
+</section>
+<section class="surface">
+<h3>Bindings and history</h3>
+<div id="truth-binding-status">
+</div>
+<button id="truth-sync" type="button" >Check working copies</button>
+<button id="truth-materialize" type="button" >Write reviewed projection</button>
+<div id="truth-history">
+</div>
+</section>
+<dialog id="truth-owner-dialog">
+<form id="truth-owner-form">
+<h3>Owner confirmation</h3>
+<div id="truth-owner-review">
+</div>
+<div id="truth-owner-phrase">
+</div>
+<label for="truth-owner-input">Enter the confirmation phrase<input id="truth-owner-input" type="text" autocomplete="off" required>
+</label>
+<button id="truth-owner-cancel" type="button" >Cancel</button>
+<button id="truth-owner-submit" type="submit" >Confirm</button>
+</form>
+</dialog>
+</section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite">
+</div>
+</body>
+</html>

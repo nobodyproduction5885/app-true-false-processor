@@ -5,22 +5,16 @@ include SPEC.md
 include CHANGELOG.md
 include SECURITY.md
 include CONTRIBUTING.md
-include PROJECT_RULESET.md
-include TASKLIST.md
 include docs/index.md
 include docs/ASSESSMENT_PACKS.md
-include docs/AUDIT-2026-07-18.md
 include docs/AUTHORING.md
 include docs/DIAGNOSTICS.md
 include docs/BOOLEAN_CONTEXT_LEDGER.md
 include docs/FOLLOW_THROUGH_AND_LONGITUDINAL.md
 include docs/LIFECYCLE_AND_PORTABILITY.md
 include docs/MEANING_ARCHITECTURE.md
-include docs/NEXT_RELEASE_DECISION.md
 include docs/ORGANIZATION_ALIGNMENT.md
 include docs/REVIEW_CYCLES.md
-include docs/V0.9-PUBLICATION-DECISION.md
-include docs/V0.9-STUDIO-CONVERGENCE.md
 include docs/VISUAL_WORKSPACE_STUDIO.md
 include docs/WORKSPACE.md
 include docs/RENDERED_ACCEPTANCE.md
@@ -31,7 +25,6 @@ include examples/human-review-decisions.json
 include examples/readiness-answers.json
 include examples/readiness-questionnaire.yaml
 include scripts/generate_builtin_packs.py
-include scripts/verify_release_candidate.py
 include tests/test_workspace_follow_through.py
 include tests/test_workspace_follow_through_store.py
 include tests/test_workspace_follow_through_cli.py
@@ -47,7 +40,6 @@ include tests/test_workspace_studio_service_contract.py
 include tests/test_workspace_studio_http_contract.py
 include tests/test_workspace_studio_server_security.py
 include tests/test_workspace_studio_browser_contract.py
-include tests/test_workspace_studio_release_contract.py
 include tests/test_workspace_studio_compatibility.py
 include tests/test_workspace_studio_quality_contract.py
 include tests/test_workspace_studio_scoring_contract.py
@@ -59,3 +51,13 @@ recursive-include tests/fixtures *.json
 recursive-include src/true_false_processor/packs *.json
 recursive-include src/true_false_processor/schemas *.json
 recursive-include src/true_false_processor/web *.html *.js *.css
+include docs/STATUS.md
+include scripts/check-public-source.py
+
+include tests/conftest.py
+
+include scripts/verify_release_candidate.py
+include PROJECT_RULESET.md
+include TASKLIST.md
+include docs/PACKAGE_REVIEW.md
+include docs/V0.9-PUBLICATION-DECISION.md
